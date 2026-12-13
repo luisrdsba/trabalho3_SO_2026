@@ -1,0 +1,370 @@
+OSSIM: cores=2, scheduler=FIFO, eviction=FIFO, vpages=30, pframes=8, threshold=1
+RANDOM: seed=1 (sequência de sorteios reprodutível; com várias aplicações/cores,
+        a ordem dos acessos à memória não é determinística)
+Scheduler server listening on /tmp/scheduler.sock...
+[t=     0 ms][MAIN   ] main (tid=41) vai lançar 4 threads: command_worker, block_worker e 2 core_worker
+[t=     0 ms][CMD    ] thread command_worker a correr (tid=43)
+[t=     0 ms][BLOCK  ] thread block_worker a correr (tid=44)
+[t=     0 ms][CORE 0 ] thread core_worker 0 a correr (tid=45)
+[t=     0 ms][MAIN   ] main: threads lançadas; ver com:  ps -T -p 41
+[t=     0 ms][CORE 1 ] thread core_worker 1 a correr (tid=46)
+[t=    20 ms][CMD    ] nova aplicação ligada (fd=4) -> fila de comandos
+[t=    20 ms][CMD    ] pid=47 -> fim da ready queue (RUN recebido: burst 1200 ms, 5 páginas) | ready: [47]
+[t=    20 ms][CORE 0 ] ESCOLHA FIFO: pid=47 (o primeiro da ready queue) para o CORE 0 | ready antes: [47]
+[t=    20 ms][CORE 0 ] [VM] ===== pid=47: 5 acessos à memória deste burst [1, -2, 3, 1, 4] (vm_lock obtido)
+[t=    20 ms][CORE 0 ] [VM] acesso 1/5: pid=47 vpn=1 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=47 vpn=1 PAGE FAULT -> primeiro acesso: alocada a pfn=0 (sem leitura do disco) last_accessed=1
+[t=    20 ms][CORE 0 ] [VM] acesso 2/5: pid=47 vpn=2 (ESCRITA -> fica D=1)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=47 vpn=2 PAGE FAULT -> primeiro acesso: alocada a pfn=1 (sem leitura do disco) last_accessed=2
+[t=    20 ms][CORE 0 ] [VM] acesso 3/5: pid=47 vpn=3 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=47 vpn=3 PAGE FAULT -> primeiro acesso: alocada a pfn=2 (sem leitura do disco) last_accessed=3
+[t=    20 ms][CORE 0 ] [VM] acesso 4/5: pid=47 vpn=1 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=47 vpn=1 HIT (já está na pfn=0) last_accessed=4
+[t=    20 ms][CORE 0 ] [VM] acesso 5/5: pid=47 vpn=4 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=47 vpn=4 PAGE FAULT -> primeiro acesso: alocada a pfn=3 (sem leitura do disco) last_accessed=5
+[t=    20 ms][CORE 0 ] [VM] ===== pid=47: fim dos acessos à memória (vm_lock libertado)
+[t=    20 ms][CORE 0 ] pid=47 A CORRER no CORE 0: burst de 1200 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=    30 ms][CMD    ] nova aplicação ligada (fd=5) -> fila de comandos
+[t=    31 ms][CMD    ] pid=50 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50]
+[t=    31 ms][CORE 1 ] ESCOLHA FIFO: pid=50 (o primeiro da ready queue) para o CORE 1 | ready antes: [50]
+[t=    31 ms][CORE 1 ] [VM] ===== pid=50: 1 acessos à memória deste burst [24] (vm_lock obtido)
+[t=    31 ms][CORE 1 ] [VM] acesso 1/1: pid=50 vpn=24 (leitura)
+[t=    31 ms][CORE 1 ] [VM] t=31 pid=50 vpn=24 PAGE FAULT -> primeiro acesso: alocada a pfn=4 (sem leitura do disco) last_accessed=6
+[t=    31 ms][CORE 1 ] [VM] ===== pid=50: fim dos acessos à memória (vm_lock libertado)
+[t=    31 ms][CORE 1 ] pid=50 A CORRER no CORE 1: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=    41 ms][CMD    ] nova aplicação ligada (fd=6) -> fila de comandos
+[t=    41 ms][CMD    ] nova aplicação ligada (fd=7) -> fila de comandos
+[t=    41 ms][CMD    ] pid=49 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [49]
+[t=    41 ms][CMD    ] pid=48 -> fim da ready queue (RUN recebido: burst 1200 ms, 5 páginas) | ready: [49 48]
+[t=    81 ms][CORE 1 ] pid=50 burst TERMINADO no CORE 1 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=    81 ms][CORE 1 ] ESCOLHA FIFO: pid=49 (o primeiro da ready queue) para o CORE 1 | ready antes: [49 48]
+[t=    81 ms][CORE 1 ] [VM] ===== pid=49: 1 acessos à memória deste burst [21] (vm_lock obtido)
+[t=    81 ms][CORE 1 ] [VM] acesso 1/1: pid=49 vpn=21 (leitura)
+[t=    81 ms][CORE 1 ] [VM] t=81 pid=49 vpn=21 PAGE FAULT -> primeiro acesso: alocada a pfn=5 (sem leitura do disco) last_accessed=7
+[t=    81 ms][CORE 1 ] [VM] ===== pid=49: fim dos acessos à memória (vm_lock libertado)
+[t=    81 ms][CORE 1 ] pid=49 A CORRER no CORE 1: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=    83 ms][CMD    ] pid=50 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   132 ms][CORE 1 ] pid=49 burst TERMINADO no CORE 1 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=   132 ms][CORE 1 ] ESCOLHA FIFO: pid=48 (o primeiro da ready queue) para o CORE 1 | ready antes: [48]
+[t=   132 ms][CORE 1 ] [VM] ===== pid=48: 5 acessos à memória deste burst [11, -12, 13, 11, 14] (vm_lock obtido)
+[t=   132 ms][CORE 1 ] [VM] acesso 1/5: pid=48 vpn=11 (leitura)
+[t=   132 ms][CORE 1 ] [VM] t=132 pid=48 vpn=11 PAGE FAULT -> primeiro acesso: alocada a pfn=6 (sem leitura do disco) last_accessed=8
+[t=   132 ms][CORE 1 ] [VM] acesso 2/5: pid=48 vpn=12 (ESCRITA -> fica D=1)
+[t=   132 ms][CORE 1 ] [VM] t=132 pid=48 vpn=12 PAGE FAULT -> primeiro acesso: alocada a pfn=7 (sem leitura do disco) last_accessed=9
+[t=   132 ms][CORE 1 ] [VM] acesso 3/5: pid=48 vpn=13 (leitura)
+[t=   132 ms][CORE 1 ] [VM] t=132 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=   132 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=   132 ms][CORE 1 ] [VM]     [ 0] pfn= 0 pid=47 vpn= 1 | R=1 D=1 use=1 last_accessed=4
+[t=   132 ms][CORE 1 ] [VM]     [ 1] pfn= 1 pid=47 vpn= 2 | R=1 D=1 use=1 last_accessed=2
+[t=   132 ms][CORE 1 ] [VM]     [ 2] pfn= 2 pid=47 vpn= 3 | R=1 D=1 use=1 last_accessed=3
+[t=   132 ms][CORE 1 ] [VM]     [ 3] pfn= 3 pid=47 vpn= 4 | R=1 D=1 use=1 last_accessed=5
+[t=   132 ms][CORE 1 ] [VM]     [ 4] pfn= 4 pid=50 vpn=24 | R=1 D=1 use=1 last_accessed=6
+[t=   132 ms][CORE 1 ] [VM]     [ 5] pfn= 5 pid=49 vpn=21 | R=1 D=1 use=1 last_accessed=7
+[t=   132 ms][CORE 1 ] [VM]     [ 6] pfn= 6 pid=48 vpn=11 | R=1 D=1 use=1 last_accessed=8
+[t=   132 ms][CORE 1 ] [VM]     [ 7] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=   132 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=0 (pid=47 vpn=1) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=   132 ms][CORE 1 ] [VM]   pfn=0 libertada; frames livres=1
+[t=   132 ms][CORE 1 ] [VM] t=132 pid=48 vpn=13 PAGE FAULT -> primeiro acesso: alocada a pfn=0 (sem leitura do disco) last_accessed=10
+[t=   132 ms][CORE 1 ] [VM] acesso 4/5: pid=48 vpn=11 (leitura)
+[t=   132 ms][CORE 1 ] [VM] t=132 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=   132 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=   132 ms][CORE 1 ] [VM]     [ 0] pfn= 1 pid=47 vpn= 2 | R=1 D=1 use=1 last_accessed=2
+[t=   132 ms][CORE 1 ] [VM]     [ 1] pfn= 2 pid=47 vpn= 3 | R=1 D=1 use=1 last_accessed=3
+[t=   132 ms][CORE 1 ] [VM]     [ 2] pfn= 3 pid=47 vpn= 4 | R=1 D=1 use=1 last_accessed=5
+[t=   132 ms][CORE 1 ] [VM]     [ 3] pfn= 4 pid=50 vpn=24 | R=1 D=1 use=1 last_accessed=6
+[t=   132 ms][CORE 1 ] [VM]     [ 4] pfn= 5 pid=49 vpn=21 | R=1 D=1 use=1 last_accessed=7
+[t=   132 ms][CORE 1 ] [VM]     [ 5] pfn= 6 pid=48 vpn=11 | R=1 D=1 use=1 last_accessed=8
+[t=   132 ms][CORE 1 ] [VM]     [ 6] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=   132 ms][CORE 1 ] [VM]     [ 7] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=   132 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=1 (pid=47 vpn=2) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=   132 ms][CORE 1 ] [VM]   pfn=1 libertada; frames livres=1
+[t=   132 ms][CORE 1 ] [VM] t=132 pid=48 vpn=11 HIT (já está na pfn=6) last_accessed=11
+[t=   132 ms][CORE 1 ] [VM] acesso 5/5: pid=48 vpn=14 (leitura)
+[t=   132 ms][CORE 1 ] [VM] t=132 pid=48 vpn=14 PAGE FAULT -> primeiro acesso: alocada a pfn=1 (sem leitura do disco) last_accessed=12
+[t=   132 ms][CORE 1 ] [VM] ===== pid=48: fim dos acessos à memória (vm_lock libertado)
+[t=   132 ms][CORE 1 ] pid=48 A CORRER no CORE 1: burst de 1200 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=   136 ms][CMD    ] pid=49 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   390 ms][BLOCK  ] pid=50 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=   401 ms][CMD    ] pid=50 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50]
+[t=   443 ms][BLOCK  ] pid=49 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=   454 ms][CMD    ] pid=49 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50 49]
+[t=  1221 ms][CORE 0 ] pid=47 burst TERMINADO no CORE 0 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1221 ms][CORE 0 ] ESCOLHA FIFO: pid=50 (o primeiro da ready queue) para o CORE 0 | ready antes: [50 49]
+[t=  1221 ms][CORE 0 ] [VM] ===== pid=50: 1 acessos à memória deste burst [25] (vm_lock obtido)
+[t=  1221 ms][CORE 0 ] [VM] acesso 1/1: pid=50 vpn=25 (leitura)
+[t=  1221 ms][CORE 0 ] [VM] t=1221 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1221 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1221 ms][CORE 0 ] [VM]     [ 0] pfn= 2 pid=47 vpn= 3 | R=1 D=1 use=1 last_accessed=3
+[t=  1221 ms][CORE 0 ] [VM]     [ 1] pfn= 3 pid=47 vpn= 4 | R=1 D=1 use=1 last_accessed=5
+[t=  1221 ms][CORE 0 ] [VM]     [ 2] pfn= 4 pid=50 vpn=24 | R=1 D=1 use=1 last_accessed=6
+[t=  1221 ms][CORE 0 ] [VM]     [ 3] pfn= 5 pid=49 vpn=21 | R=1 D=1 use=1 last_accessed=7
+[t=  1221 ms][CORE 0 ] [VM]     [ 4] pfn= 6 pid=48 vpn=11 | R=1 D=1 use=1 last_accessed=11
+[t=  1221 ms][CORE 0 ] [VM]     [ 5] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=  1221 ms][CORE 0 ] [VM]     [ 6] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=  1221 ms][CORE 0 ] [VM]     [ 7] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1221 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=2 (pid=47 vpn=3) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1221 ms][CORE 0 ] [VM]   pfn=2 libertada; frames livres=1
+[t=  1221 ms][CORE 0 ] [VM] t=1221 pid=50 vpn=25 PAGE FAULT -> primeiro acesso: alocada a pfn=2 (sem leitura do disco) last_accessed=13
+[t=  1221 ms][CORE 0 ] [VM] ===== pid=50: fim dos acessos à memória (vm_lock libertado)
+[t=  1221 ms][CORE 0 ] pid=50 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  1233 ms][CMD    ] pid=47 BLOCK recebido: bloqueado 100 ms -> fila de bloqueados
+[t=  1272 ms][CORE 0 ] pid=50 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1272 ms][CORE 0 ] ESCOLHA FIFO: pid=49 (o primeiro da ready queue) para o CORE 0 | ready antes: [49]
+[t=  1272 ms][CORE 0 ] [VM] ===== pid=49: 1 acessos à memória deste burst [22] (vm_lock obtido)
+[t=  1272 ms][CORE 0 ] [VM] acesso 1/1: pid=49 vpn=22 (leitura)
+[t=  1272 ms][CORE 0 ] [VM] t=1272 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1272 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1272 ms][CORE 0 ] [VM]     [ 0] pfn= 3 pid=47 vpn= 4 | R=1 D=1 use=1 last_accessed=5
+[t=  1272 ms][CORE 0 ] [VM]     [ 1] pfn= 4 pid=50 vpn=24 | R=1 D=1 use=1 last_accessed=6
+[t=  1272 ms][CORE 0 ] [VM]     [ 2] pfn= 5 pid=49 vpn=21 | R=1 D=1 use=1 last_accessed=7
+[t=  1272 ms][CORE 0 ] [VM]     [ 3] pfn= 6 pid=48 vpn=11 | R=1 D=1 use=1 last_accessed=11
+[t=  1272 ms][CORE 0 ] [VM]     [ 4] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=  1272 ms][CORE 0 ] [VM]     [ 5] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=  1272 ms][CORE 0 ] [VM]     [ 6] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1272 ms][CORE 0 ] [VM]     [ 7] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1272 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=3 (pid=47 vpn=4) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1272 ms][CORE 0 ] [VM]   pfn=3 libertada; frames livres=1
+[t=  1272 ms][CORE 0 ] [VM] t=1272 pid=49 vpn=22 PAGE FAULT -> primeiro acesso: alocada a pfn=3 (sem leitura do disco) last_accessed=14
+[t=  1272 ms][CORE 0 ] [VM] ===== pid=49: fim dos acessos à memória (vm_lock libertado)
+[t=  1272 ms][CORE 0 ] pid=49 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  1275 ms][CMD    ] pid=50 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  1322 ms][CORE 0 ] pid=49 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1327 ms][CMD    ] pid=49 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  1332 ms][CORE 1 ] pid=48 burst TERMINADO no CORE 1 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1337 ms][BLOCK  ] pid=47 fim do bloqueio (100 ms) -> envia DONE, vai para a fila de comandos
+[t=  1338 ms][CMD    ] pid=48 BLOCK recebido: bloqueado 100 ms -> fila de bloqueados
+[t=  1338 ms][CMD    ] pid=47 -> fim da ready queue (RUN recebido: burst 1200 ms, 4 páginas) | ready: [47]
+[t=  1338 ms][CORE 0 ] ESCOLHA FIFO: pid=47 (o primeiro da ready queue) para o CORE 0 | ready antes: [47]
+[t=  1338 ms][CORE 0 ] [VM] ===== pid=47: 4 acessos à memória deste burst [5, 1, -6, 2] (vm_lock obtido)
+[t=  1338 ms][CORE 0 ] [VM] acesso 1/4: pid=47 vpn=5 (leitura)
+[t=  1338 ms][CORE 0 ] [VM] t=1338 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1338 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1338 ms][CORE 0 ] [VM]     [ 0] pfn= 4 pid=50 vpn=24 | R=1 D=1 use=1 last_accessed=6
+[t=  1338 ms][CORE 0 ] [VM]     [ 1] pfn= 5 pid=49 vpn=21 | R=1 D=1 use=1 last_accessed=7
+[t=  1338 ms][CORE 0 ] [VM]     [ 2] pfn= 6 pid=48 vpn=11 | R=1 D=1 use=1 last_accessed=11
+[t=  1338 ms][CORE 0 ] [VM]     [ 3] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=  1338 ms][CORE 0 ] [VM]     [ 4] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=  1338 ms][CORE 0 ] [VM]     [ 5] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1338 ms][CORE 0 ] [VM]     [ 6] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1338 ms][CORE 0 ] [VM]     [ 7] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1338 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=4 (pid=50 vpn=24) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1338 ms][CORE 0 ] [VM]   pfn=4 libertada; frames livres=1
+[t=  1338 ms][CORE 0 ] [VM] t=1338 pid=47 vpn=5 PAGE FAULT -> primeiro acesso: alocada a pfn=4 (sem leitura do disco) last_accessed=15
+[t=  1338 ms][CORE 0 ] [VM] acesso 2/4: pid=47 vpn=1 (leitura)
+[t=  1338 ms][CORE 0 ] [VM] t=1338 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1338 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1338 ms][CORE 0 ] [VM]     [ 0] pfn= 5 pid=49 vpn=21 | R=1 D=1 use=1 last_accessed=7
+[t=  1338 ms][CORE 0 ] [VM]     [ 1] pfn= 6 pid=48 vpn=11 | R=1 D=1 use=1 last_accessed=11
+[t=  1338 ms][CORE 0 ] [VM]     [ 2] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=  1338 ms][CORE 0 ] [VM]     [ 3] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=  1338 ms][CORE 0 ] [VM]     [ 4] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1338 ms][CORE 0 ] [VM]     [ 5] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1338 ms][CORE 0 ] [VM]     [ 6] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1338 ms][CORE 0 ] [VM]     [ 7] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  1338 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=5 (pid=49 vpn=21) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1338 ms][CORE 0 ] [VM]   pfn=5 libertada; frames livres=1
+[t=  1338 ms][CORE 0 ] [VM] t=1338 pid=47 vpn=1 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=5 last_accessed=16
+[t=  1338 ms][CORE 0 ] [VM] acesso 3/4: pid=47 vpn=6 (ESCRITA -> fica D=1)
+[t=  1338 ms][CORE 0 ] [VM] t=1338 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1338 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1338 ms][CORE 0 ] [VM]     [ 0] pfn= 6 pid=48 vpn=11 | R=1 D=1 use=1 last_accessed=11
+[t=  1338 ms][CORE 0 ] [VM]     [ 1] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=  1338 ms][CORE 0 ] [VM]     [ 2] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=  1338 ms][CORE 0 ] [VM]     [ 3] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1338 ms][CORE 0 ] [VM]     [ 4] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1338 ms][CORE 0 ] [VM]     [ 5] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1338 ms][CORE 0 ] [VM]     [ 6] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  1338 ms][CORE 0 ] [VM]     [ 7] pfn= 5 pid=47 vpn= 1 | R=1 D=0 use=1 last_accessed=16
+[t=  1338 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=6 (pid=48 vpn=11) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1338 ms][CORE 0 ] [VM]   pfn=6 libertada; frames livres=1
+[t=  1338 ms][CORE 0 ] [VM] t=1338 pid=47 vpn=6 PAGE FAULT -> primeiro acesso: alocada a pfn=6 (sem leitura do disco) last_accessed=17
+[t=  1338 ms][CORE 0 ] [VM] acesso 4/4: pid=47 vpn=2 (leitura)
+[t=  1338 ms][CORE 0 ] [VM] t=1338 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1338 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1338 ms][CORE 0 ] [VM]     [ 0] pfn= 7 pid=48 vpn=12 | R=1 D=1 use=1 last_accessed=9
+[t=  1338 ms][CORE 0 ] [VM]     [ 1] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=  1338 ms][CORE 0 ] [VM]     [ 2] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1338 ms][CORE 0 ] [VM]     [ 3] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1338 ms][CORE 0 ] [VM]     [ 4] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1338 ms][CORE 0 ] [VM]     [ 5] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  1338 ms][CORE 0 ] [VM]     [ 6] pfn= 5 pid=47 vpn= 1 | R=1 D=0 use=1 last_accessed=16
+[t=  1338 ms][CORE 0 ] [VM]     [ 7] pfn= 6 pid=47 vpn= 6 | R=1 D=1 use=1 last_accessed=17
+[t=  1338 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=7 (pid=48 vpn=12) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1338 ms][CORE 0 ] [VM]   pfn=7 libertada; frames livres=1
+[t=  1338 ms][CORE 0 ] [VM] t=1338 pid=47 vpn=2 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=7 last_accessed=18
+[t=  1338 ms][CORE 0 ] [VM] ===== pid=47: fim dos acessos à memória (vm_lock libertado)
+[t=  1338 ms][CORE 0 ] pid=47 A CORRER no CORE 0: burst de 1200 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  1440 ms][BLOCK  ] pid=48 fim do bloqueio (100 ms) -> envia DONE, vai para a fila de comandos
+[t=  1442 ms][CMD    ] pid=48 -> fim da ready queue (RUN recebido: burst 1200 ms, 4 páginas) | ready: [48]
+[t=  1442 ms][CORE 1 ] ESCOLHA FIFO: pid=48 (o primeiro da ready queue) para o CORE 1 | ready antes: [48]
+[t=  1442 ms][CORE 1 ] [VM] ===== pid=48: 4 acessos à memória deste burst [15, 11, -16, 12] (vm_lock obtido)
+[t=  1442 ms][CORE 1 ] [VM] acesso 1/4: pid=48 vpn=15 (leitura)
+[t=  1442 ms][CORE 1 ] [VM] t=1442 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1442 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1442 ms][CORE 1 ] [VM]     [ 0] pfn= 0 pid=48 vpn=13 | R=1 D=1 use=1 last_accessed=10
+[t=  1442 ms][CORE 1 ] [VM]     [ 1] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1442 ms][CORE 1 ] [VM]     [ 2] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1442 ms][CORE 1 ] [VM]     [ 3] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1442 ms][CORE 1 ] [VM]     [ 4] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  1442 ms][CORE 1 ] [VM]     [ 5] pfn= 5 pid=47 vpn= 1 | R=1 D=0 use=1 last_accessed=16
+[t=  1442 ms][CORE 1 ] [VM]     [ 6] pfn= 6 pid=47 vpn= 6 | R=1 D=1 use=1 last_accessed=17
+[t=  1442 ms][CORE 1 ] [VM]     [ 7] pfn= 7 pid=47 vpn= 2 | R=1 D=0 use=1 last_accessed=18
+[t=  1442 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=0 (pid=48 vpn=13) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1442 ms][CORE 1 ] [VM]   pfn=0 libertada; frames livres=1
+[t=  1442 ms][CORE 1 ] [VM] t=1442 pid=48 vpn=15 PAGE FAULT -> primeiro acesso: alocada a pfn=0 (sem leitura do disco) last_accessed=19
+[t=  1442 ms][CORE 1 ] [VM] acesso 2/4: pid=48 vpn=11 (leitura)
+[t=  1442 ms][CORE 1 ] [VM] t=1442 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1443 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1443 ms][CORE 1 ] [VM]     [ 0] pfn= 1 pid=48 vpn=14 | R=1 D=1 use=1 last_accessed=12
+[t=  1443 ms][CORE 1 ] [VM]     [ 1] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1443 ms][CORE 1 ] [VM]     [ 2] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1443 ms][CORE 1 ] [VM]     [ 3] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  1443 ms][CORE 1 ] [VM]     [ 4] pfn= 5 pid=47 vpn= 1 | R=1 D=0 use=1 last_accessed=16
+[t=  1443 ms][CORE 1 ] [VM]     [ 5] pfn= 6 pid=47 vpn= 6 | R=1 D=1 use=1 last_accessed=17
+[t=  1443 ms][CORE 1 ] [VM]     [ 6] pfn= 7 pid=47 vpn= 2 | R=1 D=0 use=1 last_accessed=18
+[t=  1443 ms][CORE 1 ] [VM]     [ 7] pfn= 0 pid=48 vpn=15 | R=1 D=1 use=1 last_accessed=19
+[t=  1443 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=1 (pid=48 vpn=14) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1443 ms][CORE 1 ] [VM]   pfn=1 libertada; frames livres=1
+[t=  1443 ms][CORE 1 ] [VM] t=1443 pid=48 vpn=11 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=1 last_accessed=20
+[t=  1443 ms][CORE 1 ] [VM] acesso 3/4: pid=48 vpn=16 (ESCRITA -> fica D=1)
+[t=  1443 ms][CORE 1 ] [VM] t=1443 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1443 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1443 ms][CORE 1 ] [VM]     [ 0] pfn= 2 pid=50 vpn=25 | R=1 D=1 use=1 last_accessed=13
+[t=  1443 ms][CORE 1 ] [VM]     [ 1] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1443 ms][CORE 1 ] [VM]     [ 2] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  1443 ms][CORE 1 ] [VM]     [ 3] pfn= 5 pid=47 vpn= 1 | R=1 D=0 use=1 last_accessed=16
+[t=  1443 ms][CORE 1 ] [VM]     [ 4] pfn= 6 pid=47 vpn= 6 | R=1 D=1 use=1 last_accessed=17
+[t=  1443 ms][CORE 1 ] [VM]     [ 5] pfn= 7 pid=47 vpn= 2 | R=1 D=0 use=1 last_accessed=18
+[t=  1443 ms][CORE 1 ] [VM]     [ 6] pfn= 0 pid=48 vpn=15 | R=1 D=1 use=1 last_accessed=19
+[t=  1443 ms][CORE 1 ] [VM]     [ 7] pfn= 1 pid=48 vpn=11 | R=1 D=0 use=1 last_accessed=20
+[t=  1443 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=2 (pid=50 vpn=25) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1443 ms][CORE 1 ] [VM]   pfn=2 libertada; frames livres=1
+[t=  1443 ms][CORE 1 ] [VM] t=1443 pid=48 vpn=16 PAGE FAULT -> primeiro acesso: alocada a pfn=2 (sem leitura do disco) last_accessed=21
+[t=  1443 ms][CORE 1 ] [VM] acesso 4/4: pid=48 vpn=12 (leitura)
+[t=  1443 ms][CORE 1 ] [VM] t=1443 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  1443 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1443 ms][CORE 1 ] [VM]     [ 0] pfn= 3 pid=49 vpn=22 | R=1 D=1 use=1 last_accessed=14
+[t=  1443 ms][CORE 1 ] [VM]     [ 1] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  1443 ms][CORE 1 ] [VM]     [ 2] pfn= 5 pid=47 vpn= 1 | R=1 D=0 use=1 last_accessed=16
+[t=  1443 ms][CORE 1 ] [VM]     [ 3] pfn= 6 pid=47 vpn= 6 | R=1 D=1 use=1 last_accessed=17
+[t=  1443 ms][CORE 1 ] [VM]     [ 4] pfn= 7 pid=47 vpn= 2 | R=1 D=0 use=1 last_accessed=18
+[t=  1443 ms][CORE 1 ] [VM]     [ 5] pfn= 0 pid=48 vpn=15 | R=1 D=1 use=1 last_accessed=19
+[t=  1443 ms][CORE 1 ] [VM]     [ 6] pfn= 1 pid=48 vpn=11 | R=1 D=0 use=1 last_accessed=20
+[t=  1443 ms][CORE 1 ] [VM]     [ 7] pfn= 2 pid=48 vpn=16 | R=1 D=1 use=1 last_accessed=21
+[t=  1443 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=3 (pid=49 vpn=22) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1443 ms][CORE 1 ] [VM]   pfn=3 libertada; frames livres=1
+[t=  1443 ms][CORE 1 ] [VM] t=1443 pid=48 vpn=12 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=3 last_accessed=22
+[t=  1443 ms][CORE 1 ] [VM] ===== pid=48: fim dos acessos à memória (vm_lock libertado)
+[t=  1443 ms][CORE 1 ] pid=48 A CORRER no CORE 1: burst de 1200 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  1577 ms][BLOCK  ] pid=50 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  1580 ms][CMD    ] pid=50 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50]
+[t=  1631 ms][BLOCK  ] pid=49 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  1634 ms][CMD    ] pid=49 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50 49]
+[t=  2538 ms][CORE 0 ] pid=47 burst TERMINADO no CORE 0 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2538 ms][CORE 0 ] ESCOLHA FIFO: pid=50 (o primeiro da ready queue) para o CORE 0 | ready antes: [50 49]
+[t=  2538 ms][CORE 0 ] [VM] ===== pid=50: 1 acessos à memória deste burst [-24] (vm_lock obtido)
+[t=  2538 ms][CORE 0 ] [VM] acesso 1/1: pid=50 vpn=24 (ESCRITA -> fica D=1)
+[t=  2538 ms][CORE 0 ] [VM] t=2538 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo FIFO)
+[t=  2538 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  2538 ms][CORE 0 ] [VM]     [ 0] pfn= 4 pid=47 vpn= 5 | R=1 D=1 use=1 last_accessed=15
+[t=  2538 ms][CORE 0 ] [VM]     [ 1] pfn= 5 pid=47 vpn= 1 | R=1 D=0 use=1 last_accessed=16
+[t=  2538 ms][CORE 0 ] [VM]     [ 2] pfn= 6 pid=47 vpn= 6 | R=1 D=1 use=1 last_accessed=17
+[t=  2538 ms][CORE 0 ] [VM]     [ 3] pfn= 7 pid=47 vpn= 2 | R=1 D=0 use=1 last_accessed=18
+[t=  2538 ms][CORE 0 ] [VM]     [ 4] pfn= 0 pid=48 vpn=15 | R=1 D=1 use=1 last_accessed=19
+[t=  2538 ms][CORE 0 ] [VM]     [ 5] pfn= 1 pid=48 vpn=11 | R=1 D=0 use=1 last_accessed=20
+[t=  2538 ms][CORE 0 ] [VM]     [ 6] pfn= 2 pid=48 vpn=16 | R=1 D=1 use=1 last_accessed=21
+[t=  2538 ms][CORE 0 ] [VM]     [ 7] pfn= 3 pid=48 vpn=12 | R=1 D=0 use=1 last_accessed=22
+[t=  2538 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo FIFO: pfn=4 (pid=47 vpn=5) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  2538 ms][CORE 0 ] [VM]   pfn=4 libertada; frames livres=1
+[t=  2538 ms][CORE 0 ] [VM] t=2538 pid=50 vpn=24 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=4 last_accessed=23
+[t=  2538 ms][CORE 0 ] [VM] ===== pid=50: fim dos acessos à memória (vm_lock libertado)
+[t=  2538 ms][CORE 0 ] pid=50 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  2547 ms][CMD    ] aplicação pid=47 terminou (fechou a ligação, fd=4) -> liberta a memória
+[t=  2547 ms][CMD    ] Process 47 terminated: freed 3 pframes from RAM, 5 vpages from swap
+[t=  2547 ms][CMD    ] FIFO stats: accesses=23 faults=21 swap-in=5 swap-out=13 fault-rate=0.913
+[t=  2590 ms][CORE 0 ] pid=50 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2590 ms][CORE 0 ] ESCOLHA FIFO: pid=49 (o primeiro da ready queue) para o CORE 0 | ready antes: [49]
+[t=  2590 ms][CORE 0 ] [VM] ===== pid=49: 1 acessos à memória deste burst [-21] (vm_lock obtido)
+[t=  2590 ms][CORE 0 ] [VM] acesso 1/1: pid=49 vpn=21 (ESCRITA -> fica D=1)
+[t=  2590 ms][CORE 0 ] [VM] t=2590 pid=49 vpn=21 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=5 last_accessed=24
+[t=  2590 ms][CORE 0 ] [VM] ===== pid=49: fim dos acessos à memória (vm_lock libertado)
+[t=  2590 ms][CORE 0 ] pid=49 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  2592 ms][CMD    ] pid=50 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  2641 ms][CORE 0 ] pid=49 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2643 ms][CORE 1 ] pid=48 burst TERMINADO no CORE 1 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2645 ms][CMD    ] pid=49 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  2645 ms][CMD    ] aplicação pid=48 terminou (fechou a ligação, fd=7) -> liberta a memória
+[t=  2645 ms][CMD    ] Process 48 terminated: freed 4 pframes from RAM, 4 vpages from swap
+[t=  2645 ms][CMD    ] FIFO stats: accesses=24 faults=22 swap-in=6 swap-out=13 fault-rate=0.917
+[t=  2898 ms][BLOCK  ] pid=50 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  2909 ms][CMD    ] pid=50 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50]
+[t=  2909 ms][CORE 0 ] ESCOLHA FIFO: pid=50 (o primeiro da ready queue) para o CORE 0 | ready antes: [50]
+[t=  2909 ms][CORE 0 ] [VM] ===== pid=50: 1 acessos à memória deste burst [26] (vm_lock obtido)
+[t=  2909 ms][CORE 0 ] [VM] acesso 1/1: pid=50 vpn=26 (leitura)
+[t=  2909 ms][CORE 0 ] [VM] t=2909 pid=50 vpn=26 PAGE FAULT -> primeiro acesso: alocada a pfn=6 (sem leitura do disco) last_accessed=25
+[t=  2909 ms][CORE 0 ] [VM] ===== pid=50: fim dos acessos à memória (vm_lock libertado)
+[t=  2909 ms][CORE 0 ] pid=50 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  2951 ms][BLOCK  ] pid=49 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  2960 ms][CORE 0 ] pid=50 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2961 ms][CMD    ] pid=49 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [49]
+[t=  2962 ms][CORE 1 ] ESCOLHA FIFO: pid=49 (o primeiro da ready queue) para o CORE 1 | ready antes: [49]
+[t=  2962 ms][CORE 1 ] [VM] ===== pid=49: 1 acessos à memória deste burst [23] (vm_lock obtido)
+[t=  2962 ms][CORE 1 ] [VM] acesso 1/1: pid=49 vpn=23 (leitura)
+[t=  2962 ms][CORE 1 ] [VM] t=2962 pid=49 vpn=23 PAGE FAULT -> primeiro acesso: alocada a pfn=7 (sem leitura do disco) last_accessed=26
+[t=  2962 ms][CORE 1 ] [VM] ===== pid=49: fim dos acessos à memória (vm_lock libertado)
+[t=  2962 ms][CORE 1 ] pid=49 A CORRER no CORE 1: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  2962 ms][CMD    ] pid=50 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  3012 ms][CORE 1 ] pid=49 burst TERMINADO no CORE 1 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  3015 ms][CMD    ] pid=49 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  3271 ms][BLOCK  ] pid=50 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  3283 ms][CMD    ] pid=50 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50]
+[t=  3283 ms][CORE 0 ] ESCOLHA FIFO: pid=50 (o primeiro da ready queue) para o CORE 0 | ready antes: [50]
+[t=  3283 ms][CORE 0 ] [VM] ===== pid=50: 1 acessos à memória deste burst [25] (vm_lock obtido)
+[t=  3283 ms][CORE 0 ] [VM] acesso 1/1: pid=50 vpn=25 (leitura)
+[t=  3283 ms][CORE 0 ] [VM] t=3283 pid=50 vpn=25 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=0 last_accessed=27
+[t=  3283 ms][CORE 0 ] [VM] ===== pid=50: fim dos acessos à memória (vm_lock libertado)
+[t=  3283 ms][CORE 0 ] pid=50 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  3315 ms][BLOCK  ] pid=49 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  3326 ms][CMD    ] pid=49 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [49]
+[t=  3327 ms][CORE 1 ] ESCOLHA FIFO: pid=49 (o primeiro da ready queue) para o CORE 1 | ready antes: [49]
+[t=  3327 ms][CORE 1 ] [VM] ===== pid=49: 1 acessos à memória deste burst [22] (vm_lock obtido)
+[t=  3327 ms][CORE 1 ] [VM] acesso 1/1: pid=49 vpn=22 (leitura)
+[t=  3327 ms][CORE 1 ] [VM] t=3327 pid=49 vpn=22 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=1 last_accessed=28
+[t=  3327 ms][CORE 1 ] [VM] ===== pid=49: fim dos acessos à memória (vm_lock libertado)
+[t=  3327 ms][CORE 1 ] pid=49 A CORRER no CORE 1: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  3335 ms][CORE 0 ] pid=50 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  3337 ms][CMD    ] pid=50 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  3378 ms][CORE 1 ] pid=49 burst TERMINADO no CORE 1 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  3380 ms][CMD    ] pid=49 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  3642 ms][BLOCK  ] pid=50 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  3653 ms][CMD    ] pid=50 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [50]
+[t=  3766 ms][BLOCK  ] pid=49 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  3766 ms][CORE 0 ] ESCOLHA FIFO: pid=50 (o primeiro da ready queue) para o CORE 0 | ready antes: [50]
+[t=  3766 ms][CORE 0 ] [VM] ===== pid=50: 1 acessos à memória deste burst [24] (vm_lock obtido)
+[t=  3766 ms][CORE 0 ] [VM] acesso 1/1: pid=50 vpn=24 (leitura)
+[t=  3766 ms][CORE 0 ] [VM] t=3766 pid=50 vpn=24 HIT (já está na pfn=4) last_accessed=29
+[t=  3766 ms][CORE 0 ] [VM] ===== pid=50: fim dos acessos à memória (vm_lock libertado)
+[t=  3766 ms][CORE 0 ] pid=50 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  3777 ms][CMD    ] pid=49 -> fim da ready queue (RUN recebido: burst 50 ms, 1 páginas) | ready: [49]
+[t=  3777 ms][CORE 1 ] ESCOLHA FIFO: pid=49 (o primeiro da ready queue) para o CORE 1 | ready antes: [49]
+[t=  3777 ms][CORE 1 ] [VM] ===== pid=49: 1 acessos à memória deste burst [21] (vm_lock obtido)
+[t=  3777 ms][CORE 1 ] [VM] acesso 1/1: pid=49 vpn=21 (leitura)
+[t=  3777 ms][CORE 1 ] [VM] t=3777 pid=49 vpn=21 HIT (já está na pfn=5) last_accessed=30
+[t=  3777 ms][CORE 1 ] [VM] ===== pid=49: fim dos acessos à memória (vm_lock libertado)
+[t=  3777 ms][CORE 1 ] pid=49 A CORRER no CORE 1: burst de 50 ms, já feito 0 ms, sem quantum (FIFO, corre até ao fim)
+[t=  3816 ms][CORE 0 ] pid=50 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  3819 ms][CMD    ] aplicação pid=50 terminou (fechou a ligação, fd=5) -> liberta a memória
+[t=  3819 ms][CMD    ] Process 50 terminated: freed 3 pframes from RAM, 2 vpages from swap
+[t=  3819 ms][CMD    ] FIFO stats: accesses=30 faults=26 swap-in=8 swap-out=13 fault-rate=0.867
+[t=  3827 ms][CORE 1 ] pid=49 burst TERMINADO no CORE 1 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  3829 ms][CMD    ] aplicação pid=49 terminou (fechou a ligação, fd=6) -> liberta a memória
+[t=  3829 ms][CMD    ] Process 49 terminated: freed 3 pframes from RAM, 2 vpages from swap
+[t=  3829 ms][CMD    ] FIFO stats: accesses=30 faults=26 swap-in=8 swap-out=13 fault-rate=0.867
+[t=  4146 ms][MAIN   ] main: recebido o sinal 2 (Ctrl-C) -> a terminar as threads
+[t=  4146 ms][CORE 0 ] thread core_worker 0 terminou
+[t=  4146 ms][CORE 1 ] thread core_worker 1 terminou
+[t=  4147 ms][BLOCK  ] thread block_worker terminou
+[t=  4152 ms][CMD    ] thread command_worker terminou
+[t=  4153 ms][MAIN   ] main: todas as threads terminaram (join)
+[Scheduler] Cleaning up and shutting down...
+[Scheduler] Shutdown complete.

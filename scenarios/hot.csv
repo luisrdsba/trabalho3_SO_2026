@@ -1,0 +1,11 @@
+# hot.csv - uma página "quente" (a 1) acedida um acesso sim, um não, no meio de páginas
+# que só são acedidas uma vez: 2,3,1,4,1,5,1,...,1,17 (30 acessos), cache de 3.
+# Executar: ossim --pframes 4 --threshold 1 --vm ALGO
+# Esperado: FIFO expulsa a página 1 quatro vezes (só olha à ordem de chegada) -> 21 faults.
+#           LRU, NRU e CLOCK nunca a expulsam (foi acedida recentemente / R=1) -> 17 faults.
+# Nota: a página 1 não é a primeira a entrar de propósito. Se fosse, a primeira varredura do
+# CLOCK (todos com use=1) dava a volta toda e caía nela; e com 1,x,1,y,... o NRU também a
+# perdia por causa da fase dos períodos. O hot8020.csv é a comparação mais robusta.
+100,0,0,[2,3,1,4,1,5,1,6,1,7]
+100,0,0,[1,8,1,9,1,10,1,11,1,12]
+100,0,0,[1,13,1,14,1,15,1,16,1,17]

@@ -1,0 +1,5 @@
+# t3_cpu_b.csv - Trabalho 3: aplicação CPU-bound B (igual à A, com outras páginas).
+# 2 bursts de 1200 ms com 100 ms de E/S no meio. Páginas 11 a 16.
+# Ver t3_cpu_a.csv para a forma de executar.
+1200,100,0,[11,-12,13,11,14]
+1200,0,0,[15,11,-16,12]

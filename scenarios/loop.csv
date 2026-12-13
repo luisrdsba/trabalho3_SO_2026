@@ -1,0 +1,9 @@
+# loop.csv - workload "looping sequential" dos slides: ciclo 1,2,3,4 (6 vezes) com uma
+# cache de 3 páginas, ou seja, mais páginas do que a cache.
+# Executar: ossim --pframes 4 --threshold 1 --vm ALGO
+# Esperado: FIFO e LRU com 0 hits (24 faults em 24 acessos): a página expulsa é sempre a
+# próxima a ser pedida. NRU e CLOCK também 0 hits neste caso. O RANDOM tem alguns hits
+# (por não seguir a ordem), por isso é o melhor aqui, como no gráfico dos slides.
+100,0,0,[1,2,3,4,1,2,3,4]
+100,0,0,[1,2,3,4,1,2,3,4]
+100,0,0,[1,2,3,4,1,2,3,4]

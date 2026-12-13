@@ -1,0 +1,563 @@
+OSSIM: cores=2, scheduler=MLFQ, eviction=LRU, vpages=30, pframes=8, threshold=1
+MLFQ: 3 filas, quantum Q2=100 ms Q1=200 ms Q0=400 ms, boost a cada 2000 ms
+RANDOM: seed=1 (sequência de sorteios reprodutível; com várias aplicações/cores,
+        a ordem dos acessos à memória não é determinística)
+Scheduler server listening on /tmp/scheduler.sock...
+[t=     0 ms][MAIN   ] main (tid=473) vai lançar 4 threads: command_worker, block_worker e 2 core_worker
+[t=     0 ms][CMD    ] thread command_worker a correr (tid=475)
+[t=     0 ms][BLOCK  ] thread block_worker a correr (tid=476)
+[t=     0 ms][MAIN   ] main: threads lançadas; ver com:  ps -T -p 473
+[t=     0 ms][CORE 0 ] thread core_worker 0 a correr (tid=477)
+[t=     0 ms][CORE 1 ] thread core_worker 1 a correr (tid=478)
+[t=    20 ms][CMD    ] nova aplicação ligada (fd=4) -> fila de comandos
+[t=    20 ms][CMD    ] nova aplicação ligada (fd=5) -> fila de comandos
+[t=    20 ms][CMD    ] nova aplicação ligada (fd=6) -> fila de comandos
+[t=    20 ms][CMD    ] nova aplicação ligada (fd=7) -> fila de comandos
+[t=    20 ms][CMD    ] [MLFQ] pid=480 é novo -> entra em Q2 (regra 3)
+[t=    20 ms][CMD    ] pid=480 -> ready queue Q2 (RUN recebido: burst 1200 ms, 5 páginas) | ready: Q2=[480] Q1=[] Q0=[]
+[t=    20 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q2; quantum 100 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[480] Q1=[] Q0=[]
+[t=    20 ms][CORE 0 ] [VM] ===== pid=480: 5 acessos à memória deste burst [11, -12, 13, 11, 14] (vm_lock obtido)
+[t=    20 ms][CORE 0 ] [VM] acesso 1/5: pid=480 vpn=11 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=480 vpn=11 PAGE FAULT -> primeiro acesso: alocada a pfn=0 (sem leitura do disco) last_accessed=1
+[t=    20 ms][CORE 0 ] [VM] acesso 2/5: pid=480 vpn=12 (ESCRITA -> fica D=1)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=480 vpn=12 PAGE FAULT -> primeiro acesso: alocada a pfn=1 (sem leitura do disco) last_accessed=2
+[t=    20 ms][CORE 0 ] [VM] acesso 3/5: pid=480 vpn=13 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=480 vpn=13 PAGE FAULT -> primeiro acesso: alocada a pfn=2 (sem leitura do disco) last_accessed=3
+[t=    20 ms][CMD    ] [MLFQ] pid=481 é novo -> entra em Q2 (regra 3)
+[t=    20 ms][CORE 0 ] [VM] acesso 4/5: pid=480 vpn=11 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=480 vpn=11 HIT (já está na pfn=0) last_accessed=4
+[t=    20 ms][CMD    ] pid=481 -> ready queue Q2 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[481] Q1=[] Q0=[]
+[t=    20 ms][CORE 0 ] [VM] acesso 5/5: pid=480 vpn=14 (leitura)
+[t=    20 ms][CORE 0 ] [VM] t=20 pid=480 vpn=14 PAGE FAULT -> primeiro acesso: alocada a pfn=3 (sem leitura do disco) last_accessed=5
+[t=    20 ms][CORE 0 ] [VM] ===== pid=480: fim dos acessos à memória (vm_lock libertado)
+[t=    20 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 0 ms, quantum 100 ms
+[t=    20 ms][CORE 1 ] ESCOLHA MLFQ: pid=481 (primeiro da fila não vazia de maior prioridade, Q2; quantum 100 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[481] Q1=[] Q0=[]
+[t=    20 ms][CORE 1 ] [VM] ===== pid=481: 1 acessos à memória deste burst [21] (vm_lock obtido)
+[t=    20 ms][CORE 1 ] [VM] acesso 1/1: pid=481 vpn=21 (leitura)
+[t=    20 ms][CORE 1 ] [VM] t=20 pid=481 vpn=21 PAGE FAULT -> primeiro acesso: alocada a pfn=4 (sem leitura do disco) last_accessed=6
+[t=    20 ms][CORE 1 ] [VM] ===== pid=481: fim dos acessos à memória (vm_lock libertado)
+[t=    20 ms][CORE 1 ] pid=481 A CORRER no CORE 1: burst de 50 ms, já feito 0 ms, quantum 100 ms
+[t=    20 ms][CMD    ] [MLFQ] pid=479 é novo -> entra em Q2 (regra 3)
+[t=    20 ms][CMD    ] pid=479 -> ready queue Q2 (RUN recebido: burst 1200 ms, 5 páginas) | ready: Q2=[479] Q1=[] Q0=[]
+[t=    20 ms][CMD    ] [MLFQ] pid=482 é novo -> entra em Q2 (regra 3)
+[t=    20 ms][CMD    ] pid=482 -> ready queue Q2 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[479 482] Q1=[] Q0=[]
+[t=    72 ms][CORE 1 ] pid=481 burst TERMINADO no CORE 1 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=    72 ms][CORE 1 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q2; quantum 100 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[479 482] Q1=[] Q0=[]
+[t=    72 ms][CORE 1 ] [VM] ===== pid=479: 5 acessos à memória deste burst [1, -2, 3, 1, 4] (vm_lock obtido)
+[t=    72 ms][CORE 1 ] [VM] acesso 1/5: pid=479 vpn=1 (leitura)
+[t=    72 ms][CORE 1 ] [VM] t=72 pid=479 vpn=1 PAGE FAULT -> primeiro acesso: alocada a pfn=5 (sem leitura do disco) last_accessed=7
+[t=    72 ms][CORE 1 ] [VM] acesso 2/5: pid=479 vpn=2 (ESCRITA -> fica D=1)
+[t=    72 ms][CORE 1 ] [VM] t=72 pid=479 vpn=2 PAGE FAULT -> primeiro acesso: alocada a pfn=6 (sem leitura do disco) last_accessed=8
+[t=    72 ms][CORE 1 ] [VM] acesso 3/5: pid=479 vpn=3 (leitura)
+[t=    72 ms][CORE 1 ] [VM] t=72 pid=479 vpn=3 PAGE FAULT -> primeiro acesso: alocada a pfn=7 (sem leitura do disco) last_accessed=9
+[t=    72 ms][CORE 1 ] [VM] acesso 4/5: pid=479 vpn=1 (leitura)
+[t=    72 ms][CORE 1 ] [VM] t=72 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=    72 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=    72 ms][CORE 1 ] [VM]     [ 0] pfn= 0 pid=480 vpn=11 | R=1 D=1 use=1 last_accessed=4
+[t=    72 ms][CORE 1 ] [VM]     [ 1] pfn= 1 pid=480 vpn=12 | R=1 D=1 use=1 last_accessed=2
+[t=    72 ms][CORE 1 ] [VM]     [ 2] pfn= 2 pid=480 vpn=13 | R=1 D=1 use=1 last_accessed=3
+[t=    72 ms][CORE 1 ] [VM]     [ 3] pfn= 3 pid=480 vpn=14 | R=1 D=1 use=1 last_accessed=5
+[t=    72 ms][CORE 1 ] [VM]     [ 4] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=6
+[t=    72 ms][CORE 1 ] [VM]     [ 5] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=7
+[t=    72 ms][CORE 1 ] [VM]     [ 6] pfn= 6 pid=479 vpn= 2 | R=1 D=1 use=1 last_accessed=8
+[t=    72 ms][CORE 1 ] [VM]     [ 7] pfn= 7 pid=479 vpn= 3 | R=1 D=1 use=1 last_accessed=9
+[t=    72 ms][CORE 1 ] [VM]   LRU: menor last_accessed=2 na posição 1 (pfn=1): é a página não acedida há mais tempo -> vítima
+[t=    72 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=1 (pid=480 vpn=12) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=    72 ms][CORE 1 ] [VM]   pfn=1 libertada; frames livres=1
+[t=    72 ms][CORE 1 ] [VM] t=72 pid=479 vpn=1 HIT (já está na pfn=5) last_accessed=10
+[t=    72 ms][CORE 1 ] [VM] acesso 5/5: pid=479 vpn=4 (leitura)
+[t=    72 ms][CORE 1 ] [VM] t=72 pid=479 vpn=4 PAGE FAULT -> primeiro acesso: alocada a pfn=1 (sem leitura do disco) last_accessed=11
+[t=    72 ms][CORE 1 ] [VM] ===== pid=479: fim dos acessos à memória (vm_lock libertado)
+[t=    72 ms][CORE 1 ] pid=479 A CORRER no CORE 1: burst de 1200 ms, já feito 0 ms, quantum 100 ms
+[t=    75 ms][CMD    ] pid=481 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   121 ms][CORE 0 ] [MLFQ] pid=480 gastou o quantum de Q2 (100 ms) -> desce para Q1 (regra 4)
+[t=   121 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 100 ms (fim do quantum da fila); burst feito 100/1200 ms
+[t=   121 ms][CORE 0 ] pid=480 -> ready queue Q1 (fim do quantum da fila) | ready: Q2=[482] Q1=[480] Q0=[]
+[t=   121 ms][CORE 0 ] ESCOLHA MLFQ: pid=482 (primeiro da fila não vazia de maior prioridade, Q2; quantum 100 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[482] Q1=[480] Q0=[]
+[t=   121 ms][CORE 0 ] [VM] ===== pid=482: 1 acessos à memória deste burst [24] (vm_lock obtido)
+[t=   121 ms][CORE 0 ] [VM] acesso 1/1: pid=482 vpn=24 (leitura)
+[t=   121 ms][CORE 0 ] [VM] t=121 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=   121 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=   121 ms][CORE 0 ] [VM]     [ 0] pfn= 0 pid=480 vpn=11 | R=1 D=1 use=1 last_accessed=4
+[t=   121 ms][CORE 0 ] [VM]     [ 1] pfn= 2 pid=480 vpn=13 | R=1 D=1 use=1 last_accessed=3
+[t=   121 ms][CORE 0 ] [VM]     [ 2] pfn= 3 pid=480 vpn=14 | R=1 D=1 use=1 last_accessed=5
+[t=   121 ms][CORE 0 ] [VM]     [ 3] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=6
+[t=   121 ms][CORE 0 ] [VM]     [ 4] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=10
+[t=   121 ms][CORE 0 ] [VM]     [ 5] pfn= 6 pid=479 vpn= 2 | R=1 D=1 use=1 last_accessed=8
+[t=   121 ms][CORE 0 ] [VM]     [ 6] pfn= 7 pid=479 vpn= 3 | R=1 D=1 use=1 last_accessed=9
+[t=   121 ms][CORE 0 ] [VM]     [ 7] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=   121 ms][CORE 0 ] [VM]   LRU: menor last_accessed=3 na posição 1 (pfn=2): é a página não acedida há mais tempo -> vítima
+[t=   121 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=2 (pid=480 vpn=13) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=   121 ms][CORE 0 ] [VM]   pfn=2 libertada; frames livres=1
+[t=   121 ms][CORE 0 ] [VM] t=121 pid=482 vpn=24 PAGE FAULT -> primeiro acesso: alocada a pfn=2 (sem leitura do disco) last_accessed=12
+[t=   121 ms][CORE 0 ] [VM] ===== pid=482: fim dos acessos à memória (vm_lock libertado)
+[t=   121 ms][CORE 0 ] pid=482 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 100 ms
+[t=   172 ms][CORE 0 ] pid=482 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=   172 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[480] Q0=[]
+[t=   172 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 100 ms, quantum 200 ms
+[t=   173 ms][CORE 1 ] [MLFQ] pid=479 gastou o quantum de Q2 (100 ms) -> desce para Q1 (regra 4)
+[t=   173 ms][CORE 1 ] pid=479 INTERROMPIDO no CORE 1 após 100 ms (fim do quantum da fila); burst feito 100/1200 ms
+[t=   173 ms][CORE 1 ] pid=479 -> ready queue Q1 (fim do quantum da fila) | ready: Q2=[] Q1=[479] Q0=[]
+[t=   173 ms][CORE 1 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[] Q1=[479] Q0=[]
+[t=   173 ms][CORE 1 ] pid=479 A CORRER no CORE 1: burst de 1200 ms, já feito 100 ms, quantum 200 ms
+[t=   174 ms][CMD    ] pid=482 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   373 ms][CORE 0 ] [MLFQ] pid=480 gastou o quantum de Q1 (200 ms) -> desce para Q0 (regra 4)
+[t=   373 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 200 ms (fim do quantum da fila); burst feito 300/1200 ms
+[t=   373 ms][CORE 0 ] pid=480 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[480]
+[t=   373 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=   373 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 300 ms, quantum 400 ms
+[t=   373 ms][CORE 1 ] [MLFQ] pid=479 gastou o quantum de Q1 (200 ms) -> desce para Q0 (regra 4)
+[t=   373 ms][CORE 1 ] pid=479 INTERROMPIDO no CORE 1 após 200 ms (fim do quantum da fila); burst feito 300/1200 ms
+[t=   373 ms][CORE 1 ] pid=479 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[479]
+[t=   373 ms][CORE 1 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=   373 ms][CORE 1 ] pid=479 A CORRER no CORE 1: burst de 1200 ms, já feito 300 ms, quantum 400 ms
+[t=   383 ms][BLOCK  ] pid=481 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=   394 ms][CMD    ] pid=481 -> ready queue Q2 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[481] Q1=[] Q0=[]
+[t=   405 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 30 ms (regra 1: há processo com mais prioridade à espera); burst feito 330/1200 ms
+[t=   405 ms][CORE 0 ] pid=480 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[481] Q1=[] Q0=[480]
+[t=   405 ms][CORE 0 ] ESCOLHA MLFQ: pid=481 (primeiro da fila não vazia de maior prioridade, Q2; quantum 100 ms, já gastou 50) para o CORE 0 | ready antes: Q2=[481] Q1=[] Q0=[480]
+[t=   405 ms][CORE 0 ] [VM] ===== pid=481: 1 acessos à memória deste burst [22] (vm_lock obtido)
+[t=   405 ms][CORE 0 ] [VM] acesso 1/1: pid=481 vpn=22 (leitura)
+[t=   405 ms][CORE 0 ] [VM] t=405 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=   405 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=   405 ms][CORE 0 ] [VM]     [ 0] pfn= 0 pid=480 vpn=11 | R=1 D=1 use=1 last_accessed=4
+[t=   405 ms][CORE 0 ] [VM]     [ 1] pfn= 3 pid=480 vpn=14 | R=1 D=1 use=1 last_accessed=5
+[t=   405 ms][CORE 0 ] [VM]     [ 2] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=6
+[t=   405 ms][CORE 0 ] [VM]     [ 3] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=10
+[t=   405 ms][CORE 0 ] [VM]     [ 4] pfn= 6 pid=479 vpn= 2 | R=1 D=1 use=1 last_accessed=8
+[t=   405 ms][CORE 0 ] [VM]     [ 5] pfn= 7 pid=479 vpn= 3 | R=1 D=1 use=1 last_accessed=9
+[t=   405 ms][CORE 0 ] [VM]     [ 6] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=   405 ms][CORE 0 ] [VM]     [ 7] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=12
+[t=   405 ms][CORE 0 ] [VM]   LRU: menor last_accessed=4 na posição 0 (pfn=0): é a página não acedida há mais tempo -> vítima
+[t=   405 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=0 (pid=480 vpn=11) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=   405 ms][CORE 0 ] [VM]   pfn=0 libertada; frames livres=1
+[t=   405 ms][CORE 0 ] [VM] t=405 pid=481 vpn=22 PAGE FAULT -> primeiro acesso: alocada a pfn=0 (sem leitura do disco) last_accessed=13
+[t=   405 ms][CORE 0 ] [VM] ===== pid=481: fim dos acessos à memória (vm_lock libertado)
+[t=   405 ms][CORE 0 ] pid=481 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 50 ms
+[t=   457 ms][CORE 0 ] [MLFQ] pid=481 gastou o quantum de Q2 (100 ms) -> desce para Q1 (regra 4)
+[t=   457 ms][CORE 0 ] pid=481 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=   457 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 30) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=   457 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 330 ms, quantum 370 ms
+[t=   469 ms][CMD    ] pid=481 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   480 ms][BLOCK  ] pid=482 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=   491 ms][CMD    ] pid=482 -> ready queue Q2 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[482] Q1=[] Q0=[]
+[t=   497 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 40 ms (regra 1: há processo com mais prioridade à espera); burst feito 370/1200 ms
+[t=   497 ms][CORE 0 ] pid=480 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[482] Q1=[] Q0=[480]
+[t=   497 ms][CORE 0 ] ESCOLHA MLFQ: pid=482 (primeiro da fila não vazia de maior prioridade, Q2; quantum 100 ms, já gastou 50) para o CORE 0 | ready antes: Q2=[482] Q1=[] Q0=[480]
+[t=   497 ms][CORE 0 ] [VM] ===== pid=482: 1 acessos à memória deste burst [25] (vm_lock obtido)
+[t=   497 ms][CORE 0 ] [VM] acesso 1/1: pid=482 vpn=25 (leitura)
+[t=   497 ms][CORE 0 ] [VM] t=497 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=   497 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=   497 ms][CORE 0 ] [VM]     [ 0] pfn= 3 pid=480 vpn=14 | R=1 D=1 use=1 last_accessed=5
+[t=   497 ms][CORE 0 ] [VM]     [ 1] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=6
+[t=   497 ms][CORE 0 ] [VM]     [ 2] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=10
+[t=   497 ms][CORE 0 ] [VM]     [ 3] pfn= 6 pid=479 vpn= 2 | R=1 D=1 use=1 last_accessed=8
+[t=   497 ms][CORE 0 ] [VM]     [ 4] pfn= 7 pid=479 vpn= 3 | R=1 D=1 use=1 last_accessed=9
+[t=   497 ms][CORE 0 ] [VM]     [ 5] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=   497 ms][CORE 0 ] [VM]     [ 6] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=12
+[t=   497 ms][CORE 0 ] [VM]     [ 7] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=13
+[t=   497 ms][CORE 0 ] [VM]   LRU: menor last_accessed=5 na posição 0 (pfn=3): é a página não acedida há mais tempo -> vítima
+[t=   497 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=3 (pid=480 vpn=14) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=   497 ms][CORE 0 ] [VM]   pfn=3 libertada; frames livres=1
+[t=   497 ms][CORE 0 ] [VM] t=497 pid=482 vpn=25 PAGE FAULT -> primeiro acesso: alocada a pfn=3 (sem leitura do disco) last_accessed=14
+[t=   497 ms][CORE 0 ] [VM] ===== pid=482: fim dos acessos à memória (vm_lock libertado)
+[t=   497 ms][CORE 0 ] pid=482 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 50 ms
+[t=   548 ms][CORE 0 ] [MLFQ] pid=482 gastou o quantum de Q2 (100 ms) -> desce para Q1 (regra 4)
+[t=   548 ms][CORE 0 ] pid=482 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=   548 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 70) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=   548 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 370 ms, quantum 330 ms
+[t=   555 ms][CMD    ] pid=482 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   769 ms][BLOCK  ] pid=481 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=   774 ms][CORE 1 ] [MLFQ] pid=479 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=   774 ms][CORE 1 ] pid=479 INTERROMPIDO no CORE 1 após 400 ms (fim do quantum da fila); burst feito 700/1200 ms
+[t=   774 ms][CORE 1 ] pid=479 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[479]
+[t=   774 ms][CORE 1 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=   774 ms][CORE 1 ] pid=479 A CORRER no CORE 1: burst de 1200 ms, já feito 700 ms, quantum 400 ms
+[t=   779 ms][CMD    ] pid=481 -> ready queue Q1 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[] Q1=[481] Q0=[]
+[t=   788 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 240 ms (regra 1: há processo com mais prioridade à espera); burst feito 610/1200 ms
+[t=   788 ms][CORE 0 ] pid=480 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[] Q1=[481] Q0=[480]
+[t=   788 ms][CORE 0 ] ESCOLHA MLFQ: pid=481 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[481] Q0=[480]
+[t=   788 ms][CORE 0 ] [VM] ===== pid=481: 1 acessos à memória deste burst [-21] (vm_lock obtido)
+[t=   788 ms][CORE 0 ] [VM] acesso 1/1: pid=481 vpn=21 (ESCRITA -> fica D=1)
+[t=   788 ms][CORE 0 ] [VM] t=788 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=   788 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=   788 ms][CORE 0 ] [VM]     [ 0] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=6
+[t=   788 ms][CORE 0 ] [VM]     [ 1] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=10
+[t=   788 ms][CORE 0 ] [VM]     [ 2] pfn= 6 pid=479 vpn= 2 | R=1 D=1 use=1 last_accessed=8
+[t=   788 ms][CORE 0 ] [VM]     [ 3] pfn= 7 pid=479 vpn= 3 | R=1 D=1 use=1 last_accessed=9
+[t=   788 ms][CORE 0 ] [VM]     [ 4] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=   788 ms][CORE 0 ] [VM]     [ 5] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=12
+[t=   788 ms][CORE 0 ] [VM]     [ 6] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=13
+[t=   788 ms][CORE 0 ] [VM]     [ 7] pfn= 3 pid=482 vpn=25 | R=1 D=1 use=1 last_accessed=14
+[t=   788 ms][CORE 0 ] [VM]   LRU: menor last_accessed=6 na posição 0 (pfn=4): é a página não acedida há mais tempo -> vítima
+[t=   788 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=4 (pid=481 vpn=21) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=   788 ms][CORE 0 ] [VM]   pfn=4 libertada; frames livres=1
+[t=   788 ms][CORE 0 ] [VM] t=788 pid=481 vpn=21 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=4 last_accessed=15
+[t=   788 ms][CORE 0 ] [VM] ===== pid=481: fim dos acessos à memória (vm_lock libertado)
+[t=   788 ms][CORE 0 ] pid=481 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 200 ms
+[t=   839 ms][CORE 0 ] pid=481 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=   839 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 310) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=   839 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 610 ms, quantum 90 ms
+[t=   843 ms][CMD    ] pid=481 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   865 ms][BLOCK  ] pid=482 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=   875 ms][CMD    ] pid=482 -> ready queue Q1 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[] Q1=[482] Q0=[]
+[t=   879 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 40 ms (regra 1: há processo com mais prioridade à espera); burst feito 650/1200 ms
+[t=   880 ms][CORE 0 ] pid=480 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[] Q1=[482] Q0=[480]
+[t=   880 ms][CORE 0 ] ESCOLHA MLFQ: pid=482 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[482] Q0=[480]
+[t=   880 ms][CORE 0 ] [VM] ===== pid=482: 1 acessos à memória deste burst [-24] (vm_lock obtido)
+[t=   880 ms][CORE 0 ] [VM] acesso 1/1: pid=482 vpn=24 (ESCRITA -> fica D=1)
+[t=   880 ms][CORE 0 ] [VM] t=880 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=   880 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=   880 ms][CORE 0 ] [VM]     [ 0] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=10
+[t=   880 ms][CORE 0 ] [VM]     [ 1] pfn= 6 pid=479 vpn= 2 | R=1 D=1 use=1 last_accessed=8
+[t=   880 ms][CORE 0 ] [VM]     [ 2] pfn= 7 pid=479 vpn= 3 | R=1 D=1 use=1 last_accessed=9
+[t=   880 ms][CORE 0 ] [VM]     [ 3] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=   880 ms][CORE 0 ] [VM]     [ 4] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=12
+[t=   880 ms][CORE 0 ] [VM]     [ 5] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=13
+[t=   880 ms][CORE 0 ] [VM]     [ 6] pfn= 3 pid=482 vpn=25 | R=1 D=1 use=1 last_accessed=14
+[t=   880 ms][CORE 0 ] [VM]     [ 7] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=15
+[t=   880 ms][CORE 0 ] [VM]   LRU: menor last_accessed=8 na posição 1 (pfn=6): é a página não acedida há mais tempo -> vítima
+[t=   880 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=6 (pid=479 vpn=2) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=   880 ms][CORE 0 ] [VM]   pfn=6 libertada; frames livres=1
+[t=   880 ms][CORE 0 ] [VM] t=880 pid=482 vpn=24 HIT (já está na pfn=2) last_accessed=16
+[t=   880 ms][CORE 0 ] [VM] ===== pid=482: fim dos acessos à memória (vm_lock libertado)
+[t=   880 ms][CORE 0 ] pid=482 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 200 ms
+[t=   930 ms][CORE 0 ] pid=482 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=   930 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 350) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=   930 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 650 ms, quantum 50 ms
+[t=   939 ms][CMD    ] pid=482 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=   982 ms][CORE 0 ] [MLFQ] pid=480 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=   982 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 50 ms (fim do quantum da fila); burst feito 700/1200 ms
+[t=   982 ms][CORE 0 ] pid=480 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[480]
+[t=   982 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=   982 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 700 ms, quantum 400 ms
+[t=  1150 ms][BLOCK  ] pid=481 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  1152 ms][CMD    ] pid=481 -> ready queue Q1 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[] Q1=[481] Q0=[]
+[t=  1152 ms][CORE 0 ] pid=480 INTERROMPIDO no CORE 0 após 170 ms (regra 1: há processo com mais prioridade à espera); burst feito 870/1200 ms
+[t=  1152 ms][CORE 0 ] pid=480 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[] Q1=[481] Q0=[480]
+[t=  1152 ms][CORE 0 ] ESCOLHA MLFQ: pid=481 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 50) para o CORE 0 | ready antes: Q2=[] Q1=[481] Q0=[480]
+[t=  1152 ms][CORE 0 ] [VM] ===== pid=481: 1 acessos à memória deste burst [23] (vm_lock obtido)
+[t=  1152 ms][CORE 0 ] [VM] acesso 1/1: pid=481 vpn=23 (leitura)
+[t=  1152 ms][CORE 0 ] [VM] t=1152 pid=481 vpn=23 PAGE FAULT -> primeiro acesso: alocada a pfn=6 (sem leitura do disco) last_accessed=17
+[t=  1152 ms][CORE 0 ] [VM] ===== pid=481: fim dos acessos à memória (vm_lock libertado)
+[t=  1152 ms][CORE 0 ] pid=481 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 150 ms
+[t=  1174 ms][CORE 1 ] [MLFQ] pid=479 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=  1174 ms][CORE 1 ] pid=479 INTERROMPIDO no CORE 1 após 400 ms (fim do quantum da fila); burst feito 1100/1200 ms
+[t=  1174 ms][CORE 1 ] pid=479 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[480 479]
+[t=  1174 ms][CORE 1 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 170) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[480 479]
+[t=  1174 ms][CORE 1 ] pid=480 A CORRER no CORE 1: burst de 1200 ms, já feito 870 ms, quantum 230 ms
+[t=  1204 ms][CORE 0 ] pid=481 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1204 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=  1204 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 1100 ms, quantum 400 ms
+[t=  1205 ms][CMD    ] pid=481 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  1246 ms][BLOCK  ] pid=482 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  1258 ms][CMD    ] pid=482 -> ready queue Q1 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[] Q1=[482] Q0=[]
+[t=  1264 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 60 ms (regra 1: há processo com mais prioridade à espera); burst feito 1160/1200 ms
+[t=  1264 ms][CORE 0 ] pid=479 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[] Q1=[482] Q0=[479]
+[t=  1264 ms][CORE 0 ] ESCOLHA MLFQ: pid=482 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 50) para o CORE 0 | ready antes: Q2=[] Q1=[482] Q0=[479]
+[t=  1264 ms][CORE 0 ] [VM] ===== pid=482: 1 acessos à memória deste burst [26] (vm_lock obtido)
+[t=  1264 ms][CORE 0 ] [VM] acesso 1/1: pid=482 vpn=26 (leitura)
+[t=  1264 ms][CORE 0 ] [VM] t=1264 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1264 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1264 ms][CORE 0 ] [VM]     [ 0] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=10
+[t=  1264 ms][CORE 0 ] [VM]     [ 1] pfn= 7 pid=479 vpn= 3 | R=1 D=1 use=1 last_accessed=9
+[t=  1264 ms][CORE 0 ] [VM]     [ 2] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=  1264 ms][CORE 0 ] [VM]     [ 3] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=16
+[t=  1264 ms][CORE 0 ] [VM]     [ 4] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=13
+[t=  1264 ms][CORE 0 ] [VM]     [ 5] pfn= 3 pid=482 vpn=25 | R=1 D=1 use=1 last_accessed=14
+[t=  1264 ms][CORE 0 ] [VM]     [ 6] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=15
+[t=  1264 ms][CORE 0 ] [VM]     [ 7] pfn= 6 pid=481 vpn=23 | R=1 D=1 use=1 last_accessed=17
+[t=  1264 ms][CORE 0 ] [VM]   LRU: menor last_accessed=9 na posição 1 (pfn=7): é a página não acedida há mais tempo -> vítima
+[t=  1264 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=7 (pid=479 vpn=3) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1373 ms][CORE 0 ] [VM]   pfn=7 libertada; frames livres=1
+[t=  1373 ms][CORE 0 ] [VM] t=1373 pid=482 vpn=26 PAGE FAULT -> primeiro acesso: alocada a pfn=7 (sem leitura do disco) last_accessed=18
+[t=  1373 ms][CORE 0 ] [VM] ===== pid=482: fim dos acessos à memória (vm_lock libertado)
+[t=  1373 ms][CORE 0 ] pid=482 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 150 ms
+[t=  1406 ms][CORE 1 ] [MLFQ] pid=480 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=  1406 ms][CORE 1 ] pid=480 INTERROMPIDO no CORE 1 após 230 ms (fim do quantum da fila); burst feito 1100/1200 ms
+[t=  1406 ms][CORE 1 ] pid=480 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[479 480]
+[t=  1406 ms][CORE 1 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 60) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[479 480]
+[t=  1406 ms][CORE 1 ] pid=479 A CORRER no CORE 1: burst de 1200 ms, já feito 1160 ms, quantum 340 ms
+[t=  1423 ms][CORE 0 ] pid=482 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1423 ms][CORE 0 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=  1423 ms][CORE 0 ] pid=480 A CORRER no CORE 0: burst de 1200 ms, já feito 1100 ms, quantum 400 ms
+[t=  1429 ms][CMD    ] pid=482 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  1446 ms][CORE 1 ] pid=479 burst TERMINADO no CORE 1 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1451 ms][CMD    ] pid=479 BLOCK recebido: bloqueado 100 ms -> fila de bloqueados
+[t=  1512 ms][BLOCK  ] pid=481 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  1513 ms][CMD    ] pid=481 -> ready queue Q1 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[] Q1=[481] Q0=[]
+[t=  1513 ms][CORE 1 ] ESCOLHA MLFQ: pid=481 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 100) para o CORE 1 | ready antes: Q2=[] Q1=[481] Q0=[]
+[t=  1513 ms][CORE 1 ] [VM] ===== pid=481: 1 acessos à memória deste burst [22] (vm_lock obtido)
+[t=  1513 ms][CORE 1 ] [VM] acesso 1/1: pid=481 vpn=22 (leitura)
+[t=  1513 ms][CORE 1 ] [VM] t=1513 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1513 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1513 ms][CORE 1 ] [VM]     [ 0] pfn= 5 pid=479 vpn= 1 | R=1 D=1 use=1 last_accessed=10
+[t=  1513 ms][CORE 1 ] [VM]     [ 1] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=  1513 ms][CORE 1 ] [VM]     [ 2] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=16
+[t=  1513 ms][CORE 1 ] [VM]     [ 3] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=13
+[t=  1513 ms][CORE 1 ] [VM]     [ 4] pfn= 3 pid=482 vpn=25 | R=1 D=1 use=1 last_accessed=14
+[t=  1513 ms][CORE 1 ] [VM]     [ 5] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=15
+[t=  1513 ms][CORE 1 ] [VM]     [ 6] pfn= 6 pid=481 vpn=23 | R=1 D=1 use=1 last_accessed=17
+[t=  1513 ms][CORE 1 ] [VM]     [ 7] pfn= 7 pid=482 vpn=26 | R=1 D=1 use=1 last_accessed=18
+[t=  1513 ms][CORE 1 ] [VM]   LRU: menor last_accessed=10 na posição 0 (pfn=5): é a página não acedida há mais tempo -> vítima
+[t=  1513 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=5 (pid=479 vpn=1) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1513 ms][CORE 1 ] [VM]   pfn=5 libertada; frames livres=1
+[t=  1513 ms][CORE 1 ] [VM] t=1513 pid=481 vpn=22 HIT (já está na pfn=0) last_accessed=19
+[t=  1513 ms][CORE 1 ] [VM] ===== pid=481: fim dos acessos à memória (vm_lock libertado)
+[t=  1513 ms][CORE 1 ] pid=481 A CORRER no CORE 1: burst de 50 ms, já feito 0 ms, quantum 100 ms
+[t=  1523 ms][CORE 0 ] pid=480 burst TERMINADO no CORE 0 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1534 ms][CMD    ] pid=480 BLOCK recebido: bloqueado 100 ms -> fila de bloqueados
+[t=  1554 ms][BLOCK  ] pid=479 fim do bloqueio (100 ms) -> envia DONE, vai para a fila de comandos
+[t=  1564 ms][CORE 1 ] pid=481 burst TERMINADO no CORE 1 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1565 ms][CMD    ] pid=479 -> ready queue Q0 (RUN recebido: burst 1200 ms, 4 páginas) | ready: Q2=[] Q1=[] Q0=[479]
+[t=  1565 ms][CMD    ] pid=481 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  1566 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 100) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=  1566 ms][CORE 0 ] [VM] ===== pid=479: 4 acessos à memória deste burst [5, 1, -6, 2] (vm_lock obtido)
+[t=  1566 ms][CORE 0 ] [VM] acesso 1/4: pid=479 vpn=5 (leitura)
+[t=  1566 ms][CORE 0 ] [VM] t=1566 pid=479 vpn=5 PAGE FAULT -> primeiro acesso: alocada a pfn=5 (sem leitura do disco) last_accessed=20
+[t=  1566 ms][CORE 0 ] [VM] acesso 2/4: pid=479 vpn=1 (leitura)
+[t=  1566 ms][CORE 0 ] [VM] t=1566 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1566 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1566 ms][CORE 0 ] [VM]     [ 0] pfn= 1 pid=479 vpn= 4 | R=1 D=1 use=1 last_accessed=11
+[t=  1566 ms][CORE 0 ] [VM]     [ 1] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=16
+[t=  1566 ms][CORE 0 ] [VM]     [ 2] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=19
+[t=  1566 ms][CORE 0 ] [VM]     [ 3] pfn= 3 pid=482 vpn=25 | R=1 D=1 use=1 last_accessed=14
+[t=  1566 ms][CORE 0 ] [VM]     [ 4] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=15
+[t=  1566 ms][CORE 0 ] [VM]     [ 5] pfn= 6 pid=481 vpn=23 | R=1 D=1 use=1 last_accessed=17
+[t=  1566 ms][CORE 0 ] [VM]     [ 6] pfn= 7 pid=482 vpn=26 | R=1 D=1 use=1 last_accessed=18
+[t=  1566 ms][CORE 0 ] [VM]     [ 7] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1566 ms][CORE 0 ] [VM]   LRU: menor last_accessed=11 na posição 0 (pfn=1): é a página não acedida há mais tempo -> vítima
+[t=  1566 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=1 (pid=479 vpn=4) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1566 ms][CORE 0 ] [VM]   pfn=1 libertada; frames livres=1
+[t=  1566 ms][CORE 0 ] [VM] t=1566 pid=479 vpn=1 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=1 last_accessed=21
+[t=  1566 ms][CORE 0 ] [VM] acesso 3/4: pid=479 vpn=6 (ESCRITA -> fica D=1)
+[t=  1566 ms][CORE 0 ] [VM] t=1566 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1566 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1566 ms][CORE 0 ] [VM]     [ 0] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=16
+[t=  1566 ms][CORE 0 ] [VM]     [ 1] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=19
+[t=  1566 ms][CORE 0 ] [VM]     [ 2] pfn= 3 pid=482 vpn=25 | R=1 D=1 use=1 last_accessed=14
+[t=  1566 ms][CORE 0 ] [VM]     [ 3] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=15
+[t=  1566 ms][CORE 0 ] [VM]     [ 4] pfn= 6 pid=481 vpn=23 | R=1 D=1 use=1 last_accessed=17
+[t=  1566 ms][CORE 0 ] [VM]     [ 5] pfn= 7 pid=482 vpn=26 | R=1 D=1 use=1 last_accessed=18
+[t=  1566 ms][CORE 0 ] [VM]     [ 6] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1566 ms][CORE 0 ] [VM]     [ 7] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1566 ms][CORE 0 ] [VM]   LRU: menor last_accessed=14 na posição 2 (pfn=3): é a página não acedida há mais tempo -> vítima
+[t=  1566 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=3 (pid=482 vpn=25) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1566 ms][CORE 0 ] [VM]   pfn=3 libertada; frames livres=1
+[t=  1566 ms][CORE 0 ] [VM] t=1566 pid=479 vpn=6 PAGE FAULT -> primeiro acesso: alocada a pfn=3 (sem leitura do disco) last_accessed=22
+[t=  1566 ms][CORE 0 ] [VM] acesso 4/4: pid=479 vpn=2 (leitura)
+[t=  1566 ms][CORE 0 ] [VM] t=1566 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1566 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1566 ms][CORE 0 ] [VM]     [ 0] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=16
+[t=  1566 ms][CORE 0 ] [VM]     [ 1] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=19
+[t=  1566 ms][CORE 0 ] [VM]     [ 2] pfn= 4 pid=481 vpn=21 | R=1 D=1 use=1 last_accessed=15
+[t=  1566 ms][CORE 0 ] [VM]     [ 3] pfn= 6 pid=481 vpn=23 | R=1 D=1 use=1 last_accessed=17
+[t=  1566 ms][CORE 0 ] [VM]     [ 4] pfn= 7 pid=482 vpn=26 | R=1 D=1 use=1 last_accessed=18
+[t=  1566 ms][CORE 0 ] [VM]     [ 5] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1566 ms][CORE 0 ] [VM]     [ 6] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1566 ms][CORE 0 ] [VM]     [ 7] pfn= 3 pid=479 vpn= 6 | R=1 D=1 use=1 last_accessed=22
+[t=  1566 ms][CORE 0 ] [VM]   LRU: menor last_accessed=15 na posição 2 (pfn=4): é a página não acedida há mais tempo -> vítima
+[t=  1566 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=4 (pid=481 vpn=21) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1566 ms][CORE 0 ] [VM]   pfn=4 libertada; frames livres=1
+[t=  1566 ms][CORE 0 ] [VM] t=1566 pid=479 vpn=2 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=4 last_accessed=23
+[t=  1566 ms][CORE 0 ] [VM] ===== pid=479: fim dos acessos à memória (vm_lock libertado)
+[t=  1566 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 0 ms, quantum 300 ms
+[t=  1639 ms][BLOCK  ] pid=480 fim do bloqueio (100 ms) -> envia DONE, vai para a fila de comandos
+[t=  1651 ms][CMD    ] pid=480 -> ready queue Q0 (RUN recebido: burst 1200 ms, 4 páginas) | ready: Q2=[] Q1=[] Q0=[480]
+[t=  1651 ms][CORE 1 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 100) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=  1651 ms][CORE 1 ] [VM] ===== pid=480: 4 acessos à memória deste burst [15, 11, -16, 12] (vm_lock obtido)
+[t=  1651 ms][CORE 1 ] [VM] acesso 1/4: pid=480 vpn=15 (leitura)
+[t=  1651 ms][CORE 1 ] [VM] t=1651 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1651 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1651 ms][CORE 1 ] [VM]     [ 0] pfn= 2 pid=482 vpn=24 | R=1 D=1 use=1 last_accessed=16
+[t=  1651 ms][CORE 1 ] [VM]     [ 1] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=19
+[t=  1651 ms][CORE 1 ] [VM]     [ 2] pfn= 6 pid=481 vpn=23 | R=1 D=1 use=1 last_accessed=17
+[t=  1651 ms][CORE 1 ] [VM]     [ 3] pfn= 7 pid=482 vpn=26 | R=1 D=1 use=1 last_accessed=18
+[t=  1651 ms][CORE 1 ] [VM]     [ 4] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1651 ms][CORE 1 ] [VM]     [ 5] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1651 ms][CORE 1 ] [VM]     [ 6] pfn= 3 pid=479 vpn= 6 | R=1 D=1 use=1 last_accessed=22
+[t=  1651 ms][CORE 1 ] [VM]     [ 7] pfn= 4 pid=479 vpn= 2 | R=1 D=0 use=1 last_accessed=23
+[t=  1651 ms][CORE 1 ] [VM]   LRU: menor last_accessed=16 na posição 0 (pfn=2): é a página não acedida há mais tempo -> vítima
+[t=  1651 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=2 (pid=482 vpn=24) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1651 ms][CORE 1 ] [VM]   pfn=2 libertada; frames livres=1
+[t=  1651 ms][CORE 1 ] [VM] t=1651 pid=480 vpn=15 PAGE FAULT -> primeiro acesso: alocada a pfn=2 (sem leitura do disco) last_accessed=24
+[t=  1651 ms][CORE 1 ] [VM] acesso 2/4: pid=480 vpn=11 (leitura)
+[t=  1651 ms][CORE 1 ] [VM] t=1651 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1651 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1651 ms][CORE 1 ] [VM]     [ 0] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=19
+[t=  1651 ms][CORE 1 ] [VM]     [ 1] pfn= 6 pid=481 vpn=23 | R=1 D=1 use=1 last_accessed=17
+[t=  1651 ms][CORE 1 ] [VM]     [ 2] pfn= 7 pid=482 vpn=26 | R=1 D=1 use=1 last_accessed=18
+[t=  1651 ms][CORE 1 ] [VM]     [ 3] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1651 ms][CORE 1 ] [VM]     [ 4] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1651 ms][CORE 1 ] [VM]     [ 5] pfn= 3 pid=479 vpn= 6 | R=1 D=1 use=1 last_accessed=22
+[t=  1651 ms][CORE 1 ] [VM]     [ 6] pfn= 4 pid=479 vpn= 2 | R=1 D=0 use=1 last_accessed=23
+[t=  1651 ms][CORE 1 ] [VM]     [ 7] pfn= 2 pid=480 vpn=15 | R=1 D=1 use=1 last_accessed=24
+[t=  1651 ms][CORE 1 ] [VM]   LRU: menor last_accessed=17 na posição 1 (pfn=6): é a página não acedida há mais tempo -> vítima
+[t=  1651 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=6 (pid=481 vpn=23) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1651 ms][CORE 1 ] [VM]   pfn=6 libertada; frames livres=1
+[t=  1651 ms][CORE 1 ] [VM] t=1651 pid=480 vpn=11 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=6 last_accessed=25
+[t=  1651 ms][CORE 1 ] [VM] acesso 3/4: pid=480 vpn=16 (ESCRITA -> fica D=1)
+[t=  1651 ms][CORE 1 ] [VM] t=1651 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1651 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1651 ms][CORE 1 ] [VM]     [ 0] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=19
+[t=  1651 ms][CORE 1 ] [VM]     [ 1] pfn= 7 pid=482 vpn=26 | R=1 D=1 use=1 last_accessed=18
+[t=  1651 ms][CORE 1 ] [VM]     [ 2] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1651 ms][CORE 1 ] [VM]     [ 3] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1651 ms][CORE 1 ] [VM]     [ 4] pfn= 3 pid=479 vpn= 6 | R=1 D=1 use=1 last_accessed=22
+[t=  1651 ms][CORE 1 ] [VM]     [ 5] pfn= 4 pid=479 vpn= 2 | R=1 D=0 use=1 last_accessed=23
+[t=  1651 ms][CORE 1 ] [VM]     [ 6] pfn= 2 pid=480 vpn=15 | R=1 D=1 use=1 last_accessed=24
+[t=  1651 ms][CORE 1 ] [VM]     [ 7] pfn= 6 pid=480 vpn=11 | R=1 D=0 use=1 last_accessed=25
+[t=  1651 ms][CORE 1 ] [VM]   LRU: menor last_accessed=18 na posição 1 (pfn=7): é a página não acedida há mais tempo -> vítima
+[t=  1651 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=7 (pid=482 vpn=26) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1651 ms][CORE 1 ] [VM]   pfn=7 libertada; frames livres=1
+[t=  1651 ms][CORE 1 ] [VM] t=1651 pid=480 vpn=16 PAGE FAULT -> primeiro acesso: alocada a pfn=7 (sem leitura do disco) last_accessed=26
+[t=  1651 ms][CORE 1 ] [VM] acesso 4/4: pid=480 vpn=12 (leitura)
+[t=  1651 ms][CORE 1 ] [VM] t=1651 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1651 ms][CORE 1 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1651 ms][CORE 1 ] [VM]     [ 0] pfn= 0 pid=481 vpn=22 | R=1 D=1 use=1 last_accessed=19
+[t=  1651 ms][CORE 1 ] [VM]     [ 1] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1651 ms][CORE 1 ] [VM]     [ 2] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1651 ms][CORE 1 ] [VM]     [ 3] pfn= 3 pid=479 vpn= 6 | R=1 D=1 use=1 last_accessed=22
+[t=  1651 ms][CORE 1 ] [VM]     [ 4] pfn= 4 pid=479 vpn= 2 | R=1 D=0 use=1 last_accessed=23
+[t=  1651 ms][CORE 1 ] [VM]     [ 5] pfn= 2 pid=480 vpn=15 | R=1 D=1 use=1 last_accessed=24
+[t=  1651 ms][CORE 1 ] [VM]     [ 6] pfn= 6 pid=480 vpn=11 | R=1 D=0 use=1 last_accessed=25
+[t=  1651 ms][CORE 1 ] [VM]     [ 7] pfn= 7 pid=480 vpn=16 | R=1 D=1 use=1 last_accessed=26
+[t=  1651 ms][CORE 1 ] [VM]   LRU: menor last_accessed=19 na posição 0 (pfn=0): é a página não acedida há mais tempo -> vítima
+[t=  1651 ms][CORE 1 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=0 (pid=481 vpn=22) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1651 ms][CORE 1 ] [VM]   pfn=0 libertada; frames livres=1
+[t=  1651 ms][CORE 1 ] [VM] t=1651 pid=480 vpn=12 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=0 last_accessed=27
+[t=  1651 ms][CORE 1 ] [VM] ===== pid=480: fim dos acessos à memória (vm_lock libertado)
+[t=  1651 ms][CORE 1 ] pid=480 A CORRER no CORE 1: burst de 1200 ms, já feito 0 ms, quantum 300 ms
+[t=  1737 ms][BLOCK  ] pid=482 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  1738 ms][CMD    ] pid=482 -> ready queue Q1 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[] Q1=[482] Q0=[]
+[t=  1746 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 180 ms (regra 1: há processo com mais prioridade à espera); burst feito 180/1200 ms
+[t=  1747 ms][CORE 0 ] pid=479 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[] Q1=[482] Q0=[479]
+[t=  1747 ms][CORE 0 ] ESCOLHA MLFQ: pid=482 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 100) para o CORE 0 | ready antes: Q2=[] Q1=[482] Q0=[479]
+[t=  1747 ms][CORE 0 ] [VM] ===== pid=482: 1 acessos à memória deste burst [25] (vm_lock obtido)
+[t=  1747 ms][CORE 0 ] [VM] acesso 1/1: pid=482 vpn=25 (leitura)
+[t=  1747 ms][CORE 0 ] [VM] t=1747 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1747 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1747 ms][CORE 0 ] [VM]     [ 0] pfn= 5 pid=479 vpn= 5 | R=1 D=1 use=1 last_accessed=20
+[t=  1747 ms][CORE 0 ] [VM]     [ 1] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1747 ms][CORE 0 ] [VM]     [ 2] pfn= 3 pid=479 vpn= 6 | R=1 D=1 use=1 last_accessed=22
+[t=  1747 ms][CORE 0 ] [VM]     [ 3] pfn= 4 pid=479 vpn= 2 | R=1 D=0 use=1 last_accessed=23
+[t=  1747 ms][CORE 0 ] [VM]     [ 4] pfn= 2 pid=480 vpn=15 | R=1 D=1 use=1 last_accessed=24
+[t=  1747 ms][CORE 0 ] [VM]     [ 5] pfn= 6 pid=480 vpn=11 | R=1 D=0 use=1 last_accessed=25
+[t=  1747 ms][CORE 0 ] [VM]     [ 6] pfn= 7 pid=480 vpn=16 | R=1 D=1 use=1 last_accessed=26
+[t=  1747 ms][CORE 0 ] [VM]     [ 7] pfn= 0 pid=480 vpn=12 | R=1 D=0 use=1 last_accessed=27
+[t=  1747 ms][CORE 0 ] [VM]   LRU: menor last_accessed=20 na posição 0 (pfn=5): é a página não acedida há mais tempo -> vítima
+[t=  1747 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=5 (pid=479 vpn=5) -> suja (D=1): SWAP-OUT (escrita no disco)
+[t=  1747 ms][CORE 0 ] [VM]   pfn=5 libertada; frames livres=1
+[t=  1747 ms][CORE 0 ] [VM] t=1747 pid=482 vpn=25 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=5 last_accessed=28
+[t=  1747 ms][CORE 0 ] [VM] ===== pid=482: fim dos acessos à memória (vm_lock libertado)
+[t=  1747 ms][CORE 0 ] pid=482 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 100 ms
+[t=  1797 ms][CORE 0 ] pid=482 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1797 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 280) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=  1797 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 180 ms, quantum 120 ms
+[t=  1801 ms][CMD    ] pid=482 BLOCK recebido: bloqueado 300 ms -> fila de bloqueados
+[t=  1866 ms][BLOCK  ] pid=481 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  1878 ms][CMD    ] pid=481 -> ready queue Q1 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[] Q1=[481] Q0=[]
+[t=  1888 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 90 ms (regra 1: há processo com mais prioridade à espera); burst feito 270/1200 ms
+[t=  1888 ms][CORE 0 ] pid=479 -> ready queue Q0 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[] Q1=[481] Q0=[479]
+[t=  1888 ms][CORE 0 ] ESCOLHA MLFQ: pid=481 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 150) para o CORE 0 | ready antes: Q2=[] Q1=[481] Q0=[479]
+[t=  1888 ms][CORE 0 ] [VM] ===== pid=481: 1 acessos à memória deste burst [21] (vm_lock obtido)
+[t=  1888 ms][CORE 0 ] [VM] acesso 1/1: pid=481 vpn=21 (leitura)
+[t=  1888 ms][CORE 0 ] [VM] t=1888 frames livres=0 < threshold=1 -> SUBSTITUIÇÃO de páginas (algoritmo LRU)
+[t=  1888 ms][CORE 0 ] [VM]   Frames ocupadas (8), pela ordem da estrutura de evicção:
+[t=  1888 ms][CORE 0 ] [VM]     [ 0] pfn= 1 pid=479 vpn= 1 | R=1 D=0 use=1 last_accessed=21
+[t=  1888 ms][CORE 0 ] [VM]     [ 1] pfn= 3 pid=479 vpn= 6 | R=1 D=1 use=1 last_accessed=22
+[t=  1888 ms][CORE 0 ] [VM]     [ 2] pfn= 4 pid=479 vpn= 2 | R=1 D=0 use=1 last_accessed=23
+[t=  1888 ms][CORE 0 ] [VM]     [ 3] pfn= 2 pid=480 vpn=15 | R=1 D=1 use=1 last_accessed=24
+[t=  1888 ms][CORE 0 ] [VM]     [ 4] pfn= 6 pid=480 vpn=11 | R=1 D=0 use=1 last_accessed=25
+[t=  1888 ms][CORE 0 ] [VM]     [ 5] pfn= 7 pid=480 vpn=16 | R=1 D=1 use=1 last_accessed=26
+[t=  1888 ms][CORE 0 ] [VM]     [ 6] pfn= 0 pid=480 vpn=12 | R=1 D=0 use=1 last_accessed=27
+[t=  1888 ms][CORE 0 ] [VM]     [ 7] pfn= 5 pid=482 vpn=25 | R=1 D=0 use=1 last_accessed=28
+[t=  1888 ms][CORE 0 ] [VM]   LRU: menor last_accessed=21 na posição 0 (pfn=1): é a página não acedida há mais tempo -> vítima
+[t=  1888 ms][CORE 0 ] [VM]   VÍTIMA escolhida pelo LRU: pfn=1 (pid=479 vpn=1) -> limpa (D=0): descartada, sem escrita no disco
+[t=  1888 ms][CORE 0 ] [VM]   pfn=1 libertada; frames livres=1
+[t=  1888 ms][CORE 0 ] [VM] t=1888 pid=481 vpn=21 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=1 last_accessed=29
+[t=  1888 ms][CORE 0 ] [VM] ===== pid=481: fim dos acessos à memória (vm_lock libertado)
+[t=  1888 ms][CORE 0 ] pid=481 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 50 ms
+[t=  1939 ms][CORE 0 ] [MLFQ] pid=481 gastou o quantum de Q1 (200 ms) -> desce para Q0 (regra 4)
+[t=  1939 ms][CORE 0 ] pid=481 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  1940 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 370) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=  1940 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 270 ms, quantum 30 ms
+[t=  1941 ms][CMD    ] aplicação pid=481 terminou (fechou a ligação, fd=5) -> liberta a memória
+[t=  1941 ms][CMD    ] Process 481 terminated: freed 1 pframes from RAM, 3 vpages from swap
+[t=  1941 ms][CMD    ] LRU stats: accesses=29 faults=25 swap-in=7 swap-out=16 fault-rate=0.862
+[t=  1952 ms][CORE 1 ] [MLFQ] pid=480 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=  1952 ms][CORE 1 ] pid=480 INTERROMPIDO no CORE 1 após 300 ms (fim do quantum da fila); burst feito 300/1200 ms
+[t=  1952 ms][CORE 1 ] pid=480 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[480]
+[t=  1952 ms][CORE 1 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=  1952 ms][CORE 1 ] pid=480 A CORRER no CORE 1: burst de 1200 ms, já feito 300 ms, quantum 400 ms
+[t=  1970 ms][CORE 0 ] [MLFQ] pid=479 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=  1970 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 30 ms (fim do quantum da fila); burst feito 300/1200 ms
+[t=  1970 ms][CORE 0 ] pid=479 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[479]
+[t=  1970 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=  1970 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 300 ms, quantum 400 ms
+[t=  2000 ms][CORE 0 ] [MLFQ] BOOST n.º 1 (regra 5): todos os processos voltam para Q2 | ready: Q2=[] Q1=[] Q0=[]
+[t=  2000 ms][CORE 0 ] [MLFQ] pid=479 (a correr no CORE 0) apanha o boost (regra 5) -> Q2
+[t=  2003 ms][CORE 1 ] [MLFQ] pid=480 (a correr no CORE 1) apanha o boost (regra 5) -> Q2
+[t=  2101 ms][CORE 0 ] [MLFQ] pid=479 gastou o quantum de Q2 (100 ms) -> desce para Q1 (regra 4)
+[t=  2101 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 130 ms (fim do quantum da fila); burst feito 430/1200 ms
+[t=  2101 ms][CORE 0 ] pid=479 -> ready queue Q1 (fim do quantum da fila) | ready: Q2=[] Q1=[479] Q0=[]
+[t=  2101 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[479] Q0=[]
+[t=  2101 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 430 ms, quantum 200 ms
+[t=  2102 ms][CORE 1 ] [MLFQ] pid=480 gastou o quantum de Q2 (100 ms) -> desce para Q1 (regra 4)
+[t=  2102 ms][CORE 1 ] pid=480 INTERROMPIDO no CORE 1 após 150 ms (fim do quantum da fila); burst feito 450/1200 ms
+[t=  2102 ms][CORE 1 ] pid=480 -> ready queue Q1 (fim do quantum da fila) | ready: Q2=[] Q1=[480] Q0=[]
+[t=  2102 ms][CORE 1 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[] Q1=[480] Q0=[]
+[t=  2102 ms][CORE 1 ] pid=480 A CORRER no CORE 1: burst de 1200 ms, já feito 450 ms, quantum 200 ms
+[t=  2102 ms][BLOCK  ] pid=482 fim do bloqueio (300 ms) -> envia DONE, vai para a fila de comandos
+[t=  2113 ms][CMD    ] [MLFQ] pid=482 apanha o boost (regra 5) -> volta para Q2
+[t=  2113 ms][CMD    ] pid=482 -> ready queue Q2 (RUN recebido: burst 50 ms, 1 páginas) | ready: Q2=[482] Q1=[] Q0=[]
+[t=  2123 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 20 ms (regra 1: há processo com mais prioridade à espera); burst feito 450/1200 ms
+[t=  2123 ms][CORE 0 ] pid=479 -> ready queue Q1 (regra 1: há processo com mais prioridade à espera) | ready: Q2=[482] Q1=[479] Q0=[]
+[t=  2123 ms][CORE 0 ] ESCOLHA MLFQ: pid=482 (primeiro da fila não vazia de maior prioridade, Q2; quantum 100 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[482] Q1=[479] Q0=[]
+[t=  2123 ms][CORE 0 ] [VM] ===== pid=482: 1 acessos à memória deste burst [24] (vm_lock obtido)
+[t=  2123 ms][CORE 0 ] [VM] acesso 1/1: pid=482 vpn=24 (leitura)
+[t=  2123 ms][CORE 0 ] [VM] t=2123 pid=482 vpn=24 PAGE FAULT -> página está em swap: SWAP-IN (leitura do disco) para a pfn=1 last_accessed=30
+[t=  2123 ms][CORE 0 ] [VM] ===== pid=482: fim dos acessos à memória (vm_lock libertado)
+[t=  2123 ms][CORE 0 ] pid=482 A CORRER no CORE 0: burst de 50 ms, já feito 0 ms, quantum 100 ms
+[t=  2173 ms][CORE 0 ] pid=482 burst TERMINADO no CORE 0 (50 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2173 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q1; quantum 200 ms, já gastou 20) para o CORE 0 | ready antes: Q2=[] Q1=[479] Q0=[]
+[t=  2173 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 450 ms, quantum 180 ms
+[t=  2176 ms][CMD    ] aplicação pid=482 terminou (fechou a ligação, fd=7) -> liberta a memória
+[t=  2176 ms][CMD    ] Process 482 terminated: freed 2 pframes from RAM, 3 vpages from swap
+[t=  2176 ms][CMD    ] LRU stats: accesses=30 faults=26 swap-in=8 swap-out=16 fault-rate=0.867
+[t=  2303 ms][CORE 1 ] [MLFQ] pid=480 gastou o quantum de Q1 (200 ms) -> desce para Q0 (regra 4)
+[t=  2303 ms][CORE 1 ] pid=480 INTERROMPIDO no CORE 1 após 200 ms (fim do quantum da fila); burst feito 650/1200 ms
+[t=  2303 ms][CORE 1 ] pid=480 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[480]
+[t=  2303 ms][CORE 1 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=  2303 ms][CORE 1 ] pid=480 A CORRER no CORE 1: burst de 1200 ms, já feito 650 ms, quantum 400 ms
+[t=  2354 ms][CORE 0 ] [MLFQ] pid=479 gastou o quantum de Q1 (200 ms) -> desce para Q0 (regra 4)
+[t=  2354 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 180 ms (fim do quantum da fila); burst feito 630/1200 ms
+[t=  2354 ms][CORE 0 ] pid=479 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[479]
+[t=  2354 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=  2354 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 630 ms, quantum 400 ms
+[t=  2703 ms][CORE 1 ] [MLFQ] pid=480 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=  2703 ms][CORE 1 ] pid=480 INTERROMPIDO no CORE 1 após 400 ms (fim do quantum da fila); burst feito 1050/1200 ms
+[t=  2703 ms][CORE 1 ] pid=480 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[480]
+[t=  2703 ms][CORE 1 ] ESCOLHA MLFQ: pid=480 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 1 | ready antes: Q2=[] Q1=[] Q0=[480]
+[t=  2703 ms][CORE 1 ] pid=480 A CORRER no CORE 1: burst de 1200 ms, já feito 1050 ms, quantum 400 ms
+[t=  2754 ms][CORE 0 ] [MLFQ] pid=479 gastou o quantum de Q0 (400 ms) -> fica em Q0 (já é a mais baixa)
+[t=  2754 ms][CORE 0 ] pid=479 INTERROMPIDO no CORE 0 após 400 ms (fim do quantum da fila); burst feito 1030/1200 ms
+[t=  2754 ms][CORE 0 ] pid=479 -> ready queue Q0 (fim do quantum da fila) | ready: Q2=[] Q1=[] Q0=[479]
+[t=  2754 ms][CORE 0 ] ESCOLHA MLFQ: pid=479 (primeiro da fila não vazia de maior prioridade, Q0; quantum 400 ms, já gastou 0) para o CORE 0 | ready antes: Q2=[] Q1=[] Q0=[479]
+[t=  2754 ms][CORE 0 ] pid=479 A CORRER no CORE 0: burst de 1200 ms, já feito 1030 ms, quantum 400 ms
+[t=  2854 ms][CORE 1 ] pid=480 burst TERMINADO no CORE 1 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2858 ms][CMD    ] aplicação pid=480 terminou (fechou a ligação, fd=4) -> liberta a memória
+[t=  2858 ms][CMD    ] Process 480 terminated: freed 4 pframes from RAM, 4 vpages from swap
+[t=  2858 ms][CMD    ] LRU stats: accesses=30 faults=26 swap-in=8 swap-out=16 fault-rate=0.867
+[t=  2924 ms][CORE 0 ] pid=479 burst TERMINADO no CORE 0 (1200 ms de CPU) -> envia DONE, vai para a fila de comandos
+[t=  2933 ms][CMD    ] aplicação pid=479 terminou (fechou a ligação, fd=6) -> liberta a memória
+[t=  2933 ms][CMD    ] Process 479 terminated: freed 2 pframes from RAM, 5 vpages from swap
+[t=  2933 ms][CMD    ] LRU stats: accesses=30 faults=26 swap-in=8 swap-out=16 fault-rate=0.867
+[t=  3232 ms][MAIN   ] main: recebido o sinal 2 (Ctrl-C) -> a terminar as threads
+[t=  3232 ms][CORE 1 ] thread core_worker 1 terminou
+[t=  3233 ms][CORE 0 ] thread core_worker 0 terminou
+[t=  3233 ms][BLOCK  ] thread block_worker terminou
+[t=  3237 ms][CMD    ] thread command_worker terminou
+[t=  3237 ms][MAIN   ] main: todas as threads terminaram (join)
+[Scheduler] Cleaning up and shutting down...
+[Scheduler] Shutdown complete.

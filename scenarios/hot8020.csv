@@ -1,0 +1,9 @@
+# hot8020.csv - workload 80-20 dos slides: 80% dos acessos às páginas "quentes" 1 e 2,
+# 20% às páginas 3 a 10; cerca de 30% dos acessos são escritas. 120 acessos em 3 bursts
+# (gerados uma vez com um gerador pseudo-aleatório de seed fixa, para serem sempre iguais).
+# Executar: ossim --pframes 6 --threshold 1 --vm ALGO   (cache de 5 páginas)
+# Esperado (ordem dos slides para o 80-20): LRU melhor; CLOCK e NRU perto do LRU;
+# FIFO e RANDOM piores. Faltas: LRU 22, NRU 23, CLOCK 25, FIFO 30.
+100,0,0,[1,9,2,-1,2,2,2,8,4,-2,-2,2,2,2,2,3,1,1,1,1,2,7,2,2,-1,-1,10,8,2,2,1,1,2,9,1,-8,-2,-4,1,1]
+100,0,0,[2,-1,2,6,-2,1,7,1,1,-1,2,3,2,10,-1,2,1,-2,-1,1,1,-1,-1,-9,1,-1,-2,2,2,-6,2,1,1,-1,1,-1,-2,2,1,-1]
+100,0,0,[-2,2,-1,1,2,1,1,1,7,-8,-1,-1,1,1,-1,2,-7,2,2,1,2,-1,2,5,1,2,-2,6,5,9,1,1,2,-2,1,2,9,-1,-2,1]

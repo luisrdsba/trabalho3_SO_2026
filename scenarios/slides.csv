@@ -1,0 +1,10 @@
+# slides.csv - sequência dos slides de Memória Virtual (0,1,2,0,1,3,0,3,1,2,1), com +1 em
+# cada página porque nos .csv as páginas começam em 1: 1,2,3,1,2,4,1,4,2,3,2.
+# Os slides usam uma cache de 3 páginas: como a substituição corre antes de cada acesso
+# enquanto frames livres < threshold, a cache efetiva é pframes - threshold = 4 - 1 = 3.
+# Executar: ossim --pframes 4 --threshold 1 --vm ALGO
+# Esperado (tabelas dos slides): FIFO 7 faults (4 hits); LRU 5 faults (6 hits, igual ao ótimo).
+# Também: NRU 6 faults, CLOCK 7 faults; RANDOM depende da seed.
+100,0,0,[1,2,3,1]
+100,0,0,[2,4,1,4]
+100,0,0,[2,3,2]

@@ -1,0 +1,11 @@
+# bit_r.csv - o NRU e o CLOCK escolhem uma vítima diferente do FIFO por causa do bit R.
+# Sequência 1,2,3,4,2,5,2 com cache de 3.
+#  - Antes do 2.º acesso à página 2 é expulsa a 1 (todos os algoritmos).
+#  - O 2 é acedido (HIT): R=1 / use=1. Entra a 5.
+#  - Na substituição seguinte o FIFO expulsa a 2 (é a mais antiga), apesar de ter acabado de
+#    ser usada, e o último acesso à 2 é uma falta. O NRU e o CLOCK veem R=1 / use=1 na
+#    página 2 e expulsam a 3 (R=0), e o último acesso à 2 é um HIT.
+# Executar: ossim --pframes 4 --threshold 1 --vm ALGO
+# Esperado: FIFO 6 faults (vítimas 1, 2); NRU e CLOCK 5 faults (vítimas 1, 3); LRU igual (5).
+100,0,0,[1,2,3,4]
+100,0,0,[2,5,2]

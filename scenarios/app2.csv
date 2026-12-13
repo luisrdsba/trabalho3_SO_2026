@@ -1,0 +1,6 @@
+# app2.csv - aplicação 2 de 3: página quente 1 e páginas frias 2 a 9, com escritas noutras
+# posições (páginas sujas). Ver app1.csv para o comando e a explicação.
+300,50,0,[1,-2,1,3,1]
+300,50,0,[1,4,1,-5,1]
+300,50,0,[1,6,-1,7,1]
+300,0,0,[1,8,1,9,-1]

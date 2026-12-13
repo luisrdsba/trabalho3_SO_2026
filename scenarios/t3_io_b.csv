@@ -1,0 +1,10 @@
+# t3_io_b.csv - Trabalho 3: aplicação interativa B (igual à A, com outras páginas).
+# 6 bursts de 50 ms de CPU, com 300 ms de E/S entre eles (o último burst não tem E/S).
+# Páginas 24 a 26.
+# Ver t3_cpu_a.csv para a forma de executar.
+50,300,0,[24]
+50,300,0,[25]
+50,300,0,[-24]
+50,300,0,[26]
+50,300,0,[25]
+50,0,0,[24]

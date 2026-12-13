@@ -1,0 +1,8 @@
+# t3_1s.csv - Trabalho 3: prova de que os COREs correm em paralelo.
+# Um único burst de 1000 ms (sem E/S). Lançar 2 cópias AO MESMO TEMPO:
+#   terminal 1: ./build/ossim --cores 1      (e depois repetir com --cores 2)
+#   terminal 2: ./lancar.sh scenarios/t3_1s.csv scenarios/t3_1s.csv
+# Esperado: com --cores 1 uma aplicação acaba a ~1 s e a outra a ~2 s (esperou pelo
+# único core); com --cores 2 as duas acabam a ~1 s (correram ao mesmo tempo, uma em
+# cada core). Ver o "Elapsed" de cada aplicação e as linhas [CORE 0] / [CORE 1].
+1000,0,0,[1,2,3]

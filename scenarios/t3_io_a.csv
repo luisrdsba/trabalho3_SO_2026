@@ -1,0 +1,13 @@
+# t3_io_a.csv - Trabalho 3: aplicação interativa A (I/O-bound).
+# 6 bursts curtos de 50 ms de CPU, com 300 ms de E/S entre eles (5 bloqueios; o último burst
+# não tem E/S). Mínimo possível: 6x50 + 5x300 = 1800 ms. Páginas 21 a 23 (a 21 é escrita uma vez).
+# O que mostra: com FIFO tem de esperar que um burst de 1200 ms acabe; com RR espera
+# no máximo um time-slice; com MLFQ fica nas filas de cima e passa à frente dos
+# CPU-bound (regra 1). Comparar o "Elapsed" desta aplicação entre FIFO, RR e MLFQ.
+# Ver t3_cpu_a.csv para a forma de executar.
+50,300,0,[21]
+50,300,0,[22]
+50,300,0,[-21]
+50,300,0,[23]
+50,300,0,[22]
+50,0,0,[21]

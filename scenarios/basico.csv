@@ -1,0 +1,7 @@
+# Cenario basico (fornecido e alterado na aula): 2 bursts, 13 paginas diferentes (0 a 12).
+# A pagina 0 fica por compatibilidade com os resultados ja obtidos; os outros cenarios comecam em 1.
+# Executar com: ossim --vpages 30 --pframes 10 --threshold 3 --vm FIFO
+# Resultado esperado (FIFO): accesses=13 faults=13 swap-in=0 swap-out=5
+# tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas] (#pagina positivo: leitura; #pagina negativo: escrita)
+300,50,0,[0,1,-2,3,-4,5,6]
+300,50,0,[7,-8,9,10,-11,12]

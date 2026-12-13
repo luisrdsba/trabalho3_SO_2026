@@ -1,0 +1,104 @@
+[application.c:55] Application t3_io_a (PID 337) sent RUN request for 50 ms
+[application.c:55] Application t3_cpu_a (PID 335) sent RUN request for 1200 ms
+[application.c:55] Application t3_cpu_b (PID 336) sent RUN request for 1200 ms
+[application.c:55] Application t3_io_b (PID 338) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 51 ms
+
+[application.c:69] Received ACK from scheduler for application t3_cpu_a (PID 335) at time 51 ms
+
+[application.c:69] Received ACK from scheduler for application t3_cpu_b (PID 336) at time 51 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 52 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 103 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 418 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 604 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 658 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 922 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 964 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 1163 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 1205 ms
+
+[application.c:55] Application t3_cpu_a (PID 335) sent BLOCK request for 100 ms
+[application.c:69] Received ACK from scheduler for application t3_cpu_a (PID 335) at time 1363 ms
+
+[application.c:55] Application t3_cpu_b (PID 336) sent BLOCK request for 100 ms
+[application.c:69] Received ACK from scheduler for application t3_cpu_b (PID 336) at time 1415 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent RUN request for 50 ms
+[application.c:55] Application t3_cpu_a (PID 335) sent RUN request for 1200 ms
+[application.c:69] Received ACK from scheduler for application t3_cpu_a (PID 335) at time 1479 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 1478 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 1520 ms
+
+[application.c:55] Application t3_cpu_b (PID 336) sent RUN request for 1200 ms
+[application.c:55] Application t3_io_b (PID 338) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_cpu_b (PID 336) at time 1532 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 1532 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 1584 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 1847 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 1900 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 2038 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 2092 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 2352 ms
+
+[application.c:55] Application t3_io_a (PID 337) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 337) at time 2404 ms
+
+[application.c:55] Application t3_io_b (PID 338) sent BLOCK request for 300 ms
+Enqueued burst: pid=337, time=50 ms, block=300 ms, nice=0, vpns=[21]
+Enqueued burst: pid=337, time=50 ms, block=300 ms, nice=0, vpns=[22]
+Enqueued burst: pid=337, time=50 ms, block=300 ms, nice=0, vpns=[-21]
+Enqueued burst: pid=337, time=50 ms, block=300 ms, nice=0, vpns=[23]
+Enqueued burst: pid=337, time=50 ms, block=300 ms, nice=0, vpns=[22]
+Enqueued burst: pid=337, time=50 ms, block=0 ms, nice=0, vpns=[21]
+Application t3_io_a (PID 337) finished at time 2633 ms, Elapsed: 2.582 seconds, CPU: 0.300 seconds, BLOCKED: 1.500 seconds
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 2634 ms
+
+Enqueued burst: pid=335, time=1200 ms, block=100 ms, nice=0, vpns=[1, -2, 3, 1, 4]
+Enqueued burst: pid=335, time=1200 ms, block=0 ms, nice=0, vpns=[5, 1, -6, 2]
+Application t3_cpu_a (PID 335) finished at time 2833 ms, Elapsed: 2.782 seconds, CPU: 2.400 seconds, BLOCKED: 0.100 seconds
+Enqueued burst: pid=336, time=1200 ms, block=100 ms, nice=0, vpns=[11, -12, 13, 11, 14]
+Enqueued burst: pid=336, time=1200 ms, block=0 ms, nice=0, vpns=[15, 11, -16, 12]
+Application t3_cpu_b (PID 336) finished at time 2834 ms, Elapsed: 2.783 seconds, CPU: 2.400 seconds, BLOCKED: 0.100 seconds
+[application.c:55] Application t3_io_b (PID 338) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 338) at time 2945 ms
+
+Enqueued burst: pid=338, time=50 ms, block=300 ms, nice=0, vpns=[24]
+Enqueued burst: pid=338, time=50 ms, block=300 ms, nice=0, vpns=[25]
+Enqueued burst: pid=338, time=50 ms, block=300 ms, nice=0, vpns=[-24]
+Enqueued burst: pid=338, time=50 ms, block=300 ms, nice=0, vpns=[26]
+Enqueued burst: pid=338, time=50 ms, block=300 ms, nice=0, vpns=[25]
+Enqueued burst: pid=338, time=50 ms, block=0 ms, nice=0, vpns=[24]
+Application t3_io_b (PID 338) finished at time 2996 ms, Elapsed: 2.944 seconds, CPU: 0.300 seconds, BLOCKED: 1.500 seconds

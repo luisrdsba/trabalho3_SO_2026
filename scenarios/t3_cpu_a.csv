@@ -1,0 +1,10 @@
+# t3_cpu_a.csv - Trabalho 3: aplicação CPU-bound A (bursts longos de CPU).
+# 2 bursts de 1200 ms (mais longos que o time-slice do RR, 500 ms, e que todos os
+# quanta do MLFQ), com 100 ms de E/S no meio. Páginas 1 a 6 (as páginas 2 e 6 são escritas).
+# Usar em conjunto com t3_cpu_b.csv, t3_io_a.csv e t3_io_b.csv (ver lancar.sh):
+#   terminal 1: ./build/ossim --cores 2 --sched MLFQ --vm LRU --vpages 30 --pframes 8 --threshold 1
+#   terminal 2: ./lancar.sh scenarios/t3_cpu_a.csv scenarios/t3_cpu_b.csv scenarios/t3_io_a.csv scenarios/t3_io_b.csv
+# O que mostra: FIFO -> cada burst corre 1200 ms seguidos; RR -> interrompido de
+# 500 em 500 ms; MLFQ -> desce Q2 -> Q1 -> Q0 (regra 4) e sobe no boost (regra 5).
+1200,100,0,[1,-2,3,1,4]
+1200,0,0,[5,1,-6,2]

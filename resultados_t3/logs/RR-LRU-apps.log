@@ -1,0 +1,104 @@
+[application.c:55] Application t3_cpu_a (PID 299) sent RUN request for 1200 ms
+[application.c:55] Application t3_cpu_b (PID 300) sent RUN request for 1200 ms
+[application.c:69] Received ACK from scheduler for application t3_cpu_a (PID 299) at time 21 ms
+
+[application.c:69] Received ACK from scheduler for application t3_cpu_b (PID 300) at time 21 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent RUN request for 50 ms
+[application.c:55] Application t3_io_a (PID 301) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 31 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 31 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent BLOCK request for 300 ms
+[application.c:55] Application t3_io_a (PID 301) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 577 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 578 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent RUN request for 50 ms
+[application.c:55] Application t3_io_a (PID 301) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 880 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 880 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent BLOCK request for 300 ms
+[application.c:55] Application t3_io_a (PID 301) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 1127 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 1127 ms
+
+[application.c:55] Application t3_cpu_a (PID 299) sent BLOCK request for 100 ms
+[application.c:55] Application t3_cpu_b (PID 300) sent BLOCK request for 100 ms
+[application.c:69] Received ACK from scheduler for application t3_cpu_a (PID 299) at time 1329 ms
+
+[application.c:69] Received ACK from scheduler for application t3_cpu_b (PID 300) at time 1329 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent RUN request for 50 ms
+[application.c:55] Application t3_io_a (PID 301) sent RUN request for 50 ms
+[application.c:55] Application t3_cpu_b (PID 300) sent RUN request for 1200 ms
+[application.c:55] Application t3_cpu_a (PID 299) sent RUN request for 1200 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 1450 ms
+
+[application.c:69] Received ACK from scheduler for application t3_cpu_a (PID 299) at time 1451 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 1450 ms
+
+[application.c:69] Received ACK from scheduler for application t3_cpu_b (PID 300) at time 1451 ms
+
+[application.c:55] Application t3_io_a (PID 301) sent BLOCK request for 300 ms
+[application.c:55] Application t3_io_b (PID 302) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 1506 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 1506 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent RUN request for 50 ms
+[application.c:55] Application t3_io_a (PID 301) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 1818 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 1818 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 2053 ms
+
+[application.c:55] Application t3_io_a (PID 301) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 2065 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 2364 ms
+
+[application.c:55] Application t3_io_a (PID 301) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 2375 ms
+
+[application.c:55] Application t3_io_b (PID 302) sent BLOCK request for 300 ms
+[application.c:55] Application t3_io_a (PID 301) sent BLOCK request for 300 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 2604 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 2605 ms
+
+Enqueued burst: pid=299, time=1200 ms, block=100 ms, nice=0, vpns=[1, -2, 3, 1, 4]
+Enqueued burst: pid=299, time=1200 ms, block=0 ms, nice=0, vpns=[5, 1, -6, 2]
+Application t3_cpu_a (PID 299) finished at time 2803 ms, Elapsed: 2.782 seconds, CPU: 2.400 seconds, BLOCKED: 0.100 seconds
+Enqueued burst: pid=300, time=1200 ms, block=100 ms, nice=0, vpns=[11, -12, 13, 11, 14]
+Enqueued burst: pid=300, time=1200 ms, block=0 ms, nice=0, vpns=[15, 11, -16, 12]
+Application t3_cpu_b (PID 300) finished at time 2804 ms, Elapsed: 2.783 seconds, CPU: 2.400 seconds, BLOCKED: 0.100 seconds
+[application.c:55] Application t3_io_b (PID 302) sent RUN request for 50 ms
+[application.c:55] Application t3_io_a (PID 301) sent RUN request for 50 ms
+[application.c:69] Received ACK from scheduler for application t3_io_b (PID 302) at time 2924 ms
+
+[application.c:69] Received ACK from scheduler for application t3_io_a (PID 301) at time 2924 ms
+
+Enqueued burst: pid=302, time=50 ms, block=300 ms, nice=0, vpns=[24]
+Enqueued burst: pid=302, time=50 ms, block=300 ms, nice=0, vpns=[25]
+Enqueued burst: pid=302, time=50 ms, block=300 ms, nice=0, vpns=[-24]
+Enqueued burst: pid=302, time=50 ms, block=300 ms, nice=0, vpns=[26]
+Enqueued burst: pid=302, time=50 ms, block=300 ms, nice=0, vpns=[25]
+Enqueued burst: pid=302, time=50 ms, block=0 ms, nice=0, vpns=[24]
+Application t3_io_b (PID 302) finished at time 2975 ms, Elapsed: 2.944 seconds, CPU: 0.300 seconds, BLOCKED: 1.500 seconds
+Enqueued burst: pid=301, time=50 ms, block=300 ms, nice=0, vpns=[21]
+Enqueued burst: pid=301, time=50 ms, block=300 ms, nice=0, vpns=[22]
+Enqueued burst: pid=301, time=50 ms, block=300 ms, nice=0, vpns=[-21]
+Enqueued burst: pid=301, time=50 ms, block=300 ms, nice=0, vpns=[23]
+Enqueued burst: pid=301, time=50 ms, block=300 ms, nice=0, vpns=[22]
+Enqueued burst: pid=301, time=50 ms, block=0 ms, nice=0, vpns=[21]
+Application t3_io_a (PID 301) finished at time 2975 ms, Elapsed: 2.944 seconds, CPU: 0.300 seconds, BLOCKED: 1.500 seconds
